@@ -1,0 +1,5 @@
+model,RMSE,rRMSE_%,anomaly_R2,trend_RMSE,beats_trend,n
+Gujarat-only (baseline),0.4035,14.51,0.0746,0.4195,True,238
++ all-India pretrain (w=1),0.4391,15.79,0.0132,0.442,True,238
++ all-India pretrain (w=3),0.4312,15.5,0.025,0.4367,True,238
++ all-India pretrain (w=5),0.4262,15.32,0.0318,0.4331,True,238

@@ -1,0 +1,22 @@
+# Build artefacts
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.vite/
+
+# Licence-restricted: NRSC/ISRO LULC 250k is Government-to-Government.
+# Do not redistribute these rasters.
+*.tif
+*.tif.aux.xml
+lulc/
+
+# Large regenerable feature data -- rebuild with extraction/
+data/
+
+# Local environment
+.env
+.venv/
+venv/
+.DS_Store
+*.log
