@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import {
-  ComposedChart, Line, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine,
+  BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
 } from 'recharts';
 import { INK_MUTED, BORDER } from './theme.js';
 
-const GREEN = '#14543f';
-const BAND = '#b4d7c7';
+const GREEN = '#2f7a44';
+const GOLD = '#e0a526';
 
 export default function History({ district }) {
   const [rows, setRows] = useState([]);
@@ -23,50 +23,47 @@ export default function History({ district }) {
   }
   if (!rows.length) return <p className="sub">Loading…</p>;
 
-  const firstForecast = rows.find((r) => r.kind === 'forecast')?.season;
-  const iFirst = rows.findIndex((r) => r.kind === 'forecast');
   const short = (s) => s.slice(2, 4) + '-' + s.slice(7, 9);
+  const last = rows.length - 1;
   const data = rows.map((r, i) => ({
     season: short(r.season),
     yield: r.yield_t_ha,
-    // Anchor the band on the last observed point so the shaded area is continuous
-    // rather than starting as a detached blob at the first forecast year.
-    band: r.lo80 != null
-      ? [r.lo80, r.hi80]
-      : (iFirst > 0 && i === iFirst - 1 ? [r.yield_t_ha, r.yield_t_ha] : null),
+    fill: r.kind !== 'forecast' ? GREEN : i === last ? GOLD : 'url(#hatch)',
+    band: r.lo80 != null ? `${r.lo80.toFixed(2)} - ${r.hi80.toFixed(2)}` : null,
   }));
 
   return (
     <>
       <ResponsiveContainer width="100%" height={260}>
-        <ComposedChart data={data} margin={{ top: 6, right: 22, bottom: 0, left: -18 }}>
+        <BarChart data={data} margin={{ top: 6, right: 6, bottom: 0, left: -18 }}>
+          <defs>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="6" height="6" fill="#6e5522" /><rect width="3" height="6" fill="#d9a93a" />
+            </pattern>
+          </defs>
           <CartesianGrid stroke={BORDER} vertical={false} />
           <XAxis dataKey="season" tick={{ fontSize: 10, fill: INK_MUTED }}
                  axisLine={{ stroke: BORDER }} tickLine={false} interval={1} />
-          <YAxis tick={{ fontSize: 11, fill: INK_MUTED }} axisLine={false} tickLine={false}
-                 width={46} domain={['auto', 'auto']} />
+          <YAxis tick={{ fontSize: 11, fill: INK_MUTED }} axisLine={false} tickLine={false} width={46} />
           <Tooltip
+            cursor={{ fill: 'rgba(183,121,31,.08)' }}
             contentStyle={{ fontSize: 12, borderRadius: 8, border: `1px solid ${BORDER}` }}
-            formatter={(v, n) => (n === 'band'
-              ? [`${v[0].toFixed(2)} - ${v[1].toFixed(2)}`, '80% interval']
-              : [`${Number(v).toFixed(2)} t/ha`, 'yield'])}
+            formatter={(v, n, { payload }) => [`${Number(v).toFixed(2)} t/ha`
+              + (payload.band ? ` (80%: ${payload.band})` : ''), 'yield']}
           />
-          <Area dataKey="band" stroke="none" fill={BAND} fillOpacity={0.45}
-                connectNulls={false} isAnimationActive={false} />
-          {firstForecast && (
-            <ReferenceLine
-              x={short(firstForecast)}
-              stroke={INK_MUTED} strokeDasharray="3 3"
-              label={{ value: 'forecast', fontSize: 10, fill: INK_MUTED, position: 'insideTopRight' }}
-            />
-          )}
-          <Line type="monotone" dataKey="yield" stroke={GREEN} strokeWidth={2}
-                dot={{ r: 2.5, fill: GREEN, stroke: '#fff', strokeWidth: 1 }}
-                isAnimationActive={false} connectNulls />
-        </ComposedChart>
+          {/* grow from the baseline on load / district change */}
+          <Bar dataKey="yield" radius={[2, 2, 0, 0]} animationDuration={900} animationEasing="ease-out">
+            {data.map((d, i) => <Cell key={i} fill={d.fill} />)}
+          </Bar>
+        </BarChart>
       </ResponsiveContainer>
+      <div className="legend">
+        <span className="legend-row"><span className="swatch" style={{ background: GREEN }} />observed</span>
+        <span className="legend-row"><span className="swatch" style={{ background: 'repeating-linear-gradient(45deg,#d9a93a 0 2px,#6e5522 2px 4px)' }} />forecast</span>
+        <span className="legend-row"><span className="swatch" style={{ background: GOLD }} />latest season</span>
+      </div>
       <p className="sub" style={{ marginTop: 8 }}>
-        Observed to 2022-23, forecast from 2023-24. Shaded band is the 80% prediction interval.
+        Observed to 2022-23, forecast from 2023-24. Hover a bar for the 80% prediction interval.
       </p>
     </>
   );

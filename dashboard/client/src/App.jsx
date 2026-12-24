@@ -4,6 +4,8 @@ import History from './History.jsx';
 import Metrics from './Metrics.jsx';
 import Operational from './Operational.jsx';
 import Context from './Context.jsx';
+import Odo from './Odo.jsx';
+import Wheat from './Wheat.jsx';
 import { DIVERGING, SEQUENTIAL, CHANGE_LABELS, YIELD_LABELS } from './theme.js';
 
 const f2 = (v) => (v == null ? '--' : v.toFixed(2));
@@ -20,7 +22,7 @@ export default function App() {
   const [tab, setTab] = useState('map');
   const [err, setErr] = useState(null);
 
-  useEffect(() => { fetch('/districts.geojson').then((r) => r.json()).then(setGeo); }, []);
+  useEffect(() => { fetch('/districts.geojson').then((r) => r.json()).then(setGeo).catch(() => {}); }, []);
 
   useEffect(() => {
     fetch('/api/seasons')
@@ -78,6 +80,7 @@ export default function App() {
   return (
     <div className="app">
       <header>
+        <Wheat />
         <h1>Gujarat wheat yield — district forecasts</h1>
         <p>
           Mid-season forecasts issued 15 January, compared with the previous season.
@@ -137,30 +140,30 @@ export default function App() {
       </div>
 
       <div className="stat-row">
-        <div className="stat">
+        <div className="stat rise">
           <div className="label">Area-weighted yield</div>
-          <div className="value">{f2(stats.wmean)} <span style={{ fontSize: 13 }}>t/ha</span></div>
+          <div className="value"><Odo key={f2(stats.wmean)} text={f2(stats.wmean)} /> <span style={{ fontSize: 13 }}>t/ha</span></div>
           <div className="note">{season} {stats.isForecast ? '(forecast)' : '(observed)'}</div>
         </div>
-        <div className="stat">
+        <div className="stat rise">
           <div className="label">Districts up</div>
-          <div className="value">{stats.up}</div>
+          <div className="value"><Odo key={stats.up} text={stats.up} base={450} /></div>
           <div className="note">more than +0.10 t/ha vs {payload?.prevSeason ?? '--'}</div>
         </div>
-        <div className="stat">
+        <div className="stat rise">
           <div className="label">Districts down</div>
-          <div className="value">{stats.down}</div>
+          <div className="value"><Odo key={stats.down} text={stats.down} base={600} /></div>
           <div className="note">more than -0.10 t/ha vs {payload?.prevSeason ?? '--'}</div>
         </div>
-        <div className="stat">
+        <div className="stat rise">
           <div className="label">Districts covered</div>
-          <div className="value">{stats.n}</div>
+          <div className="value"><Odo key={stats.n} text={stats.n} base={750} /></div>
           <div className="note">of 33 in Gujarat</div>
         </div>
       </div>
 
       <div className="grid">
-        <div className="card">
+        <div className="card rise">
           <h2>
             {mode === 'change'
               ? `Change from ${payload?.prevSeason ?? ''} to ${season}`
@@ -192,12 +195,12 @@ export default function App() {
         </div>
 
         <div>
-          <div className="card" style={{ marginBottom: 18 }}>
+          <div className="card rise" style={{ marginBottom: 18 }}>
             <h2>{selected ?? 'District history'}</h2>
             <History district={selected} />
           </div>
 
-          <div className="card">
+          <div className="card rise">
             <h2>All districts</h2>
             <p className="sub">
               The same numbers as the map, so nothing depends on colour alone.

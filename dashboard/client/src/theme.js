@@ -1,16 +1,16 @@
 // Diverging ramp for year-on-year change. Two hues, neutral midpoint, no rainbow.
 // Adjacent-step separation validated: CVD dE 17.4 (protan), normal-vision dE 19.9.
-export const DIVERGING = ['#8a3310', '#e8893f', '#d6d2ca', '#4ea588', '#14543f'];
+export const DIVERGING = ['#b8420f', '#e8893f', '#e4dcc8', '#7db04a', '#2f7a44'];
 
 // Sequential ramp for absolute yield: one hue, light to dark.
-export const SEQUENTIAL = ['#e8f0ec', '#b4d7c7', '#7cc0a0', '#3f9472', '#14543f'];
+export const SEQUENTIAL = ['#f3ebc8', '#e3cf7a', '#b9b44a', '#6fa044', '#2f6b3a'];
 
-export const INK = '#1c1917';
-export const INK_MUTED = '#57534e';
+export const INK = '#1f2a1d';
+export const INK_MUTED = '#5f6b57';
 export const SURFACE = '#ffffff';
-export const SURFACE_ALT = '#faf9f7';
-export const BORDER = '#e7e5e4';
-export const NO_DATA = '#f5f5f4';
+export const SURFACE_ALT = '#fbf8f1';
+export const BORDER = '#e6dfcf';
+export const NO_DATA = '#f1ede2';
 
 // Change in t/ha. Symmetric breaks so the midpoint is a true zero.
 const CHANGE_BREAKS = [-0.3, -0.1, 0.1, 0.3];

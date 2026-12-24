@@ -1,0 +1,293 @@
+{
+ "state": [
+  {
+   "season": "2023-2024",
+   "districts": 29,
+   "forecast": 3.07,
+   "trend": 3.107,
+   "anomaly_pct": -1.19,
+   "drift_z": 0.662,
+   "band_x": 1.0,
+   "withheld": false,
+   "lo80": 2.824,
+   "hi80": 3.316,
+   "lo90": 2.503,
+   "hi90": 3.637,
+   "halfwidth90": 0.567,
+   "actual": 3.027,
+   "error": 0.043,
+   "covered": true
+  },
+  {
+   "season": "2024-2025",
+   "districts": 29,
+   "forecast": 3.167,
+   "trend": 3.132,
+   "anomaly_pct": 1.12,
+   "drift_z": 1.138,
+   "band_x": 1.138,
+   "withheld": false,
+   "lo80": 2.887,
+   "hi80": 3.447,
+   "lo90": 2.521,
+   "hi90": 3.812,
+   "halfwidth90": 0.645,
+   "actual": 3.132,
+   "error": 0.035,
+   "covered": true
+  },
+  {
+   "season": "2025-2026",
+   "districts": 29,
+   "forecast": 3.303,
+   "trend": 3.157,
+   "anomaly_pct": 4.63,
+   "drift_z": 1.927,
+   "band_x": 1.927,
+   "withheld": false,
+   "lo80": 2.829,
+   "hi80": 3.777,
+   "lo90": 2.21,
+   "hi90": 4.395,
+   "halfwidth90": 1.093,
+   "actual": 3.11,
+   "error": 0.193,
+   "covered": true
+  }
+ ],
+ "scorecard": {
+  "forecast": {
+   "n": 3,
+   "rmse": 0.1159,
+   "bias": 0.0903,
+   "mae": 0.0903
+  },
+  "trend": {
+   "n": 3,
+   "rmse": 0.0536,
+   "bias": 0.0423,
+   "mae": 0.0423
+  },
+  "covered": 3
+ },
+ "leaderboard": [
+  {
+   "forecast": "Ridge",
+   "r2_district": 0.1183,
+   "r2_state": -0.0347,
+   "coherent": false,
+   "deployed": false
+  },
+  {
+   "forecast": "TabPFN",
+   "r2_district": 0.1047,
+   "r2_state": 0.1108,
+   "coherent": false,
+   "deployed": false
+  },
+  {
+   "forecast": "bottom_up",
+   "r2_district": 0.1183,
+   "r2_state": -0.0347,
+   "coherent": true,
+   "deployed": false
+  },
+  {
+   "forecast": "top_down",
+   "r2_district": 0.1476,
+   "r2_state": 0.1108,
+   "coherent": true,
+   "deployed": true
+  },
+  {
+   "forecast": "mint",
+   "r2_district": 0.1368,
+   "r2_state": 0.0547,
+   "coherent": true,
+   "deployed": false
+  }
+ ],
+ "coverage": [
+  {
+   "bin": "q1 smallest",
+   "n": 118,
+   "median_area_ha": 5122,
+   "half_width": 0.528,
+   "covered_pct": 79.7
+  },
+  {
+   "bin": "q2",
+   "n": 118,
+   "median_area_ha": 23650,
+   "half_width": 0.375,
+   "covered_pct": 80.5
+  },
+  {
+   "bin": "q3",
+   "n": 117,
+   "median_area_ha": 44325,
+   "half_width": 0.48,
+   "covered_pct": 77.8
+  },
+  {
+   "bin": "q4 largest",
+   "n": 118,
+   "median_area_ha": 86049,
+   "half_width": 0.3,
+   "covered_pct": 79.7
+  }
+ ],
+ "per_season": [
+  {
+   "season": "2005-2006",
+   "n": 22,
+   "Trend": 0.2172,
+   "Ridge": 0.2444,
+   "TabPFN": 0.2376,
+   "top_down": 0.2126
+  },
+  {
+   "season": "2006-2007",
+   "n": 22,
+   "Trend": 0.2942,
+   "Ridge": 0.2734,
+   "TabPFN": 0.2615,
+   "top_down": 0.2581
+  },
+  {
+   "season": "2007-2008",
+   "n": 22,
+   "Trend": 0.3906,
+   "Ridge": 0.385,
+   "TabPFN": 0.3853,
+   "top_down": 0.4076
+  },
+  {
+   "season": "2008-2009",
+   "n": 23,
+   "Trend": 0.4593,
+   "Ridge": 0.4532,
+   "TabPFN": 0.469,
+   "top_down": 0.4679
+  },
+  {
+   "season": "2009-2010",
+   "n": 23,
+   "Trend": 0.2688,
+   "Ridge": 0.2506,
+   "TabPFN": 0.2416,
+   "top_down": 0.2252
+  },
+  {
+   "season": "2010-2011",
+   "n": 24,
+   "Trend": 0.4679,
+   "Ridge": 0.3717,
+   "TabPFN": 0.322,
+   "top_down": 0.3235
+  },
+  {
+   "season": "2011-2012",
+   "n": 24,
+   "Trend": 0.3678,
+   "Ridge": 0.3151,
+   "TabPFN": 0.4242,
+   "top_down": 0.3261
+  },
+  {
+   "season": "2012-2013",
+   "n": 24,
+   "Trend": 0.5822,
+   "Ridge": 0.4869,
+   "TabPFN": 0.472,
+   "top_down": 0.4625
+  },
+  {
+   "season": "2013-2014",
+   "n": 24,
+   "Trend": 0.4317,
+   "Ridge": 0.4494,
+   "TabPFN": 0.4031,
+   "top_down": 0.4348
+  },
+  {
+   "season": "2014-2015",
+   "n": 30,
+   "Trend": 0.4755,
+   "Ridge": 0.498,
+   "TabPFN": 0.5493,
+   "top_down": 0.5113
+  },
+  {
+   "season": "2015-2016",
+   "n": 28,
+   "Trend": 0.5048,
+   "Ridge": 0.4491,
+   "TabPFN": 0.419,
+   "top_down": 0.4523
+  },
+  {
+   "season": "2016-2017",
+   "n": 29,
+   "Trend": 0.3949,
+   "Ridge": 0.3989,
+   "TabPFN": 0.3884,
+   "top_down": 0.3856
+  },
+  {
+   "season": "2017-2018",
+   "n": 30,
+   "Trend": 0.3919,
+   "Ridge": 0.3227,
+   "TabPFN": 0.2882,
+   "top_down": 0.3231
+  },
+  {
+   "season": "2018-2019",
+   "n": 28,
+   "Trend": 0.2673,
+   "Ridge": 0.3473,
+   "TabPFN": 0.3583,
+   "top_down": 0.315
+  },
+  {
+   "season": "2019-2020",
+   "n": 30,
+   "Trend": 0.3183,
+   "Ridge": 0.2341,
+   "TabPFN": 0.274,
+   "top_down": 0.234
+  },
+  {
+   "season": "2020-2021",
+   "n": 30,
+   "Trend": 0.1743,
+   "Ridge": 0.192,
+   "TabPFN": 0.1971,
+   "top_down": 0.191
+  },
+  {
+   "season": "2021-2022",
+   "n": 29,
+   "Trend": 0.293,
+   "Ridge": 0.2809,
+   "TabPFN": 0.2802,
+   "top_down": 0.2841
+  },
+  {
+   "season": "2022-2023",
+   "n": 29,
+   "Trend": 0.2844,
+   "Ridge": 0.2545,
+   "TabPFN": 0.267,
+   "top_down": 0.2515
+  }
+ ],
+ "actuals": {
+  "2023-2024": 3.027,
+  "2024-2025": 3.132,
+  "2025-2026": 3.11
+ },
+ "ceiling": 0.24,
+ "note_ceiling": "Measured ceiling on district anomaly R2: 23.7% of anomaly variance is a shared seasonal shock visible from orbit; 76.3% is district-idiosyncratic and is not predictable from satellite data at this label resolution."
+}
