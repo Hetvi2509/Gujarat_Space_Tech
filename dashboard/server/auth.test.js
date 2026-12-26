@@ -54,6 +54,9 @@ test('login, roles and the superadmin wall', async (t) => {
   const diag = await (await get(`${q}&part=diagnostics`, user)).json();
   assert.match(diag.title, /Diagnostics/);
   assert.ok(diag.sections.some((s) => /unusual/.test(s.heading)) && !diag.sections.some((s) => /Yield record|accuracy/.test(s.heading)));
+  const onMap = Object.keys(JSON.parse(fs.readFileSync(new URL('../client/public/design/assets/gujarat_districts.json', import.meta.url))));
+  const { districts } = await (await get('/api/report/options', user)).json();
+  assert.deepEqual(districts.map((d) => d.label).filter((l) => !onMap.includes(l)), [], 'every district can be highlighted');
   const pdf = await get('/api/report?season=2010-2011&format=pdf', user);
   assert.equal(Buffer.from(await pdf.arrayBuffer()).subarray(0, 4).toString(), '%PDF');
   assert.equal((await get('/api/report?season=1999-2000', user)).status, 400);
