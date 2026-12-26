@@ -1,4 +1,4 @@
-# Mid-Season Wheat Yield Forecasting for Gujarat
+# Samriddhi: Mid-Season Wheat Yield Forecasting for Gujarat
 
 Operational district- and state-level wheat yield forecasts for Gujarat, India,
 issued on **15 January** — roughly 110 days before harvest, while the
@@ -145,7 +145,9 @@ python dashboard/prepare_data.py
 python dashboard/prepare_tier2.py          # --demo to self-check without writing
 
 # 3. the dashboard
-cd dashboard/client && npm install && npm run dev
+cd dashboard/server && npm install
+npm run create-superadmin                   # once; signup on the site only creates users
+npm start                                   # http://localhost:4000 (NODE_ENV=production behind HTTPS)
 ```
 
 Most scripts ship a `--demo` self-check that asserts their own logic and fails

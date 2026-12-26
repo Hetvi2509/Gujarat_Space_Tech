@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import Map from './Map.jsx';
 import History from './History.jsx';
-import Metrics from './Metrics.jsx';
 import Operational from './Operational.jsx';
 import Context from './Context.jsx';
 import Odo from './Odo.jsx';
@@ -81,7 +80,7 @@ export default function App() {
     <div className="app">
       <header>
         <Wheat />
-        <h1>Gujarat wheat yield — district forecasts</h1>
+        <h1>Samriddhi: district forecasts</h1>
         <p>
           Mid-season forecasts issued 15 January, compared with the previous season.
           Observed yields to 2022-23; 2023-24 onward are model forecasts.
@@ -96,16 +95,12 @@ export default function App() {
         <button aria-pressed={tab === 'context'} onClick={() => setTab('context')}>
           Diagnostics
         </button>
-        <button aria-pressed={tab === 'metrics'} onClick={() => setTab('metrics')}>
-          Model accuracy
-        </button>
       </div>
 
       {err && <div className="notice">{err}</div>}
 
       {tab === 'operational' && <Operational />}
       {tab === 'context' && <Context />}
-      {tab === 'metrics' && <Metrics />}
 
       {tab === 'map' && <>
       {payload && stats.isForecast && (

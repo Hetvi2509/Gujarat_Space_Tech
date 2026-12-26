@@ -3,8 +3,8 @@
 (function () {
   var GEO = null, G = null, svg = null, raf = null, drag = null, moved = false, wired = false;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var S = { az: -20, tilt: 52, grow: 1, spin: false };
-  var P = { D: [], mode: 'change', sel: null, hov: null, fillOf: null, onSel: null, onHov: null };
+  var S = { az: 0, tilt: 70, grow: 1, spin: false };
+  var P = { D: [], mode: 'change', sel: null, hov: null, fillOf: null, range: [2.2, 3.5], onSel: null, onHov: null };
   var SC = 0.88, NONE = '#E8EDE4';
   var $ = function (id) { return document.getElementById(id); };
 
@@ -16,7 +16,7 @@
   // height follows what the colour shows: change 0..0.35 t/ha, or level 2.2..3.5 t/ha
   function zOf(d, ease) {
     if (!d.has) return 3;
-    var t = P.mode === 'level' ? (d.cur - 2.2) / 1.3 : d.chg / 0.35;
+    var t = ((P.mode === 'level' ? d.cur : d.chg) - P.range[0]) / ((P.range[1] - P.range[0]) || 1);
     return (5 + clamp01(t) * 80) * (0.04 + 0.96 * ease);
   }
 
@@ -63,17 +63,17 @@
     var html = '<ellipse cx="350" cy="348" rx="318" ry="' + Math.round(210 * sT + 14) + '" fill="#14231A" opacity=".07"/>';
     items.forEach(function (it) {
       var d = it.d, sel = d.name === P.sel, hov = d.name === P.hov;
-      var stroke = sel ? '#14231A' : hov ? '#D49A00' : d.has ? 'rgba(20,35,26,.35)' : '#A9BDA6';
+      var stroke = sel ? '#F2B705' : hov ? '#E0642A' : d.has ? 'rgba(20,35,26,.35)' : '#A9BDA6';
       var dark = d.has && lum(it.fill) > 0.5;
       var label = d.name + (d.has ? ', ' + d.cur.toFixed(2) + ' tonnes per hectare, ' + (d.chg >= 0 ? '+' : '−') + Math.abs(d.chg).toFixed(2) + ' versus previous' : ', no estimate');
       html += '<g data-n="' + d.name + '" tabindex="0" role="button" aria-pressed="' + sel + '" aria-label="' + label + '" style="cursor:pointer;outline:none">'
         + [0, 1, 2].map(function (i) { return '<path d="' + it.w[i] + '" fill="' + mix(it.fill, '#000000', [0.32, 0.5, 0.66][i]) + '"/>'; }).join('')
-        + '<path d="' + it.top + '" fill="' + it.fill + '" stroke="' + stroke + '" stroke-width="' + (sel ? 2.6 : hov ? 2.2 : 0.9) + '" stroke-linejoin="round"' + (d.has ? '' : ' stroke-dasharray="4 3"') + '/>'
-        + (it.big.a > 900 ? '<text x="' + it.tp[0] + '" y="' + (parseFloat(it.tp[1]) + 3.5).toFixed(1) + '" text-anchor="middle" font-family="Martian Mono,monospace" font-size="10" font-weight="700" fill="' + (!d.has ? '#7A8D80' : dark ? '#14231A' : '#FFFFFF') + '" style="pointer-events:none;paint-order:stroke;stroke:' + (dark ? 'rgba(255,255,255,.7)' : 'rgba(0,0,0,.45)') + ';stroke-width:2.5">' + d.code + '</text>' : '')
+        + '<path d="' + it.top + '" fill="' + it.fill + '" stroke="' + stroke + '" stroke-width="' + (sel ? 3.2 : hov ? 2.4 : 0.9) + '" stroke-linejoin="round"' + (d.has ? '' : ' stroke-dasharray="4 3"') + '/>'
+        + (it.big.a > 900 ? '<text x="' + it.tp[0] + '" y="' + (parseFloat(it.tp[1]) + 3.5).toFixed(1) + '" text-anchor="middle" font-family="Noto Sans,sans-serif" font-size="10" font-weight="700" fill="' + (!d.has ? '#7A8D80' : dark ? '#14231A' : '#FFFFFF') + '" style="pointer-events:none;paint-order:stroke;stroke:' + (dark ? 'rgba(255,255,255,.7)' : 'rgba(0,0,0,.45)') + ';stroke-width:2.5">' + d.code + '</text>' : '')
         + '</g>';
     });
     var nvx = sA * 16, nvy = -cA * sT * 16;   // compass: north points where the map's north points
-    html += '<circle cx="646" cy="62" r="26" fill="#FFFFFF" stroke="#B7C8B3"/><line x1="646" y1="62" x2="' + (646 + nvx).toFixed(1) + '" y2="' + (62 + nvy).toFixed(1) + '" stroke="#D49A00" stroke-width="2.5" stroke-linecap="round"/><text x="' + (646 + nvx * 1.75).toFixed(1) + '" y="' + (62 + nvy * 1.75 + 4).toFixed(1) + '" text-anchor="middle" font-family="Martian Mono,monospace" font-size="11" font-weight="700" fill="#8A6100">N</text>';
+    html += '<circle cx="646" cy="62" r="26" fill="#FFFFFF" stroke="#B7C8B3"/><line x1="646" y1="62" x2="' + (646 + nvx).toFixed(1) + '" y2="' + (62 + nvy).toFixed(1) + '" stroke="#D49A00" stroke-width="2.5" stroke-linecap="round"/><text x="' + (646 + nvx * 1.75).toFixed(1) + '" y="' + (62 + nvy * 1.75 + 4).toFixed(1) + '" text-anchor="middle" font-family="Noto Sans,sans-serif" font-size="11" font-weight="700" fill="#8A6100">N</text>';
     svg.innerHTML = html;
     if (focusN) { var g = svg.querySelector('g[data-n="' + focusN + '"]'); if (g) g.focus({ preventScroll: true }); }
   }
@@ -107,15 +107,9 @@
     svg.addEventListener('mouseleave', function () { if (P.hov && P.onHov) P.onHov(null); });
     $('m3az').addEventListener('input', function (e) { S.az = +e.target.value; render(); });
     $('m3tilt').addEventListener('input', function (e) { S.tilt = +e.target.value; render(); });
-    $('m3spin').addEventListener('click', function () {
-      S.spin = !S.spin; this.setAttribute('aria-pressed', S.spin); this.textContent = S.spin ? 'Stop spin' : 'Spin'; loop();
-    });
     $('m3reset').addEventListener('click', function () {
-      S.az = -20; S.tilt = 52; S.spin = false;
-      $('m3spin').setAttribute('aria-pressed', false); $('m3spin').textContent = 'Spin'; sync();
+      S.az = 0; S.tilt = 70; S.spin = false; sync();
     });
-    if (reduce) $('m3spin').disabled = true;
-    if (!reduce) S.grow = 0;     // grow-in on first draw
   }
 
   function mount() {

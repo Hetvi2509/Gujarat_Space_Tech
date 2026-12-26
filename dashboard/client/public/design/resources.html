@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Government resources, Samriddhi</title>
+<link rel="icon" type="image/svg+xml" href="/design/assets/favicon.svg">
+<link rel="stylesheet" href="assets/layout.css"><script src="assets/layout.js"></script>
+<style>body{margin:0;color:#14231A;background:#FFFFFF}a,button{font:inherit;color:inherit;text-decoration:none}button{cursor:pointer;border:0;background:none;padding:0}</style>
+</head>
+<body>
+<div class="shell">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ear" viewBox="0 0 30 54"><ellipse cx="15" cy="6" rx="3.400" ry="6"></ellipse><ellipse cx="9" cy="16" rx="3.600" ry="6.400" transform="rotate(-24 9 16)"></ellipse><ellipse cx="21" cy="16" rx="3.600" ry="6.400" transform="rotate(24 21 16)"></ellipse><ellipse cx="9" cy="27" rx="3.600" ry="6.400" transform="rotate(-24 9 27)"></ellipse><ellipse cx="21" cy="27" rx="3.600" ry="6.400" transform="rotate(24 21 27)"></ellipse><ellipse cx="9" cy="38" rx="3.600" ry="6.400" transform="rotate(-24 9 38)"></ellipse><ellipse cx="21" cy="38" rx="3.600" ry="6.400" transform="rotate(24 21 38)"></ellipse><rect x="14" y="40" width="2" height="14"></rect></symbol></defs></svg>
+<aside class="sb">
+<div class="sb-head">
+<a class="sb-logo" href="/design/forecast.html"><img class="full" src="/design/assets/logo.svg" alt="Samriddhi"><img class="mark" src="/design/assets/emblem.svg" alt="Samriddhi"></a>
+</div>
+<nav class="sb-body" aria-label="Views"><button class="sb-new" type="button" title="New analysis" aria-label="New analysis"><b aria-hidden="true">+</b><span>New analysis</span></button>
+<details open="open"><summary>Forecast</summary><a class="sb-item" href="forecast.html" title="Forecast map" aria-label="Forecast map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Forecast map</span></a><a class="sb-item" href="operational.html" title="Operational forecast" aria-label="Operational forecast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-5 3 3 5-7"/></svg><span>Operational forecast</span></a></details>
+<details open="open"><summary>Analysis</summary><a class="sb-item" href="diagnostics.html" title="Diagnostics" aria-label="Diagnostics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Diagnostics</span></a></details>
+<details class="sb-admin" open="open"><summary>Superadmin</summary><a class="sb-item sb-admin" href="/admin" title="Model accuracy" aria-label="Model accuracy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Model accuracy</span></a></details>
+<details open="open"><summary>Reference</summary><a class="sb-item" href="/design/resources.html" title="Government resources" aria-label="Government resources" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-7 10 7z"/></svg><span>Government resources</span></a></details></nav>
+<button class="sb-out" type="button">Sign out</button>
+<button class="sb-toggle" type="button" aria-label="Collapse or expand sidebar"><span>&#171; Collapse</span></button>
+</aside>
+<div class="topbar">Gujarat <span aria-hidden="true">&#8250;</span> <b>Government resources</b></div>
+<main class="page resources">
+<h1>Government resources</h1>
+<p>The government portals and public data sources behind Samriddhi's wheat yield forecasts. Each link opens the organisation's own website in a new tab.</p>
+<a class="helpline" href="tel:18001801551"><b>1800-180-1551</b> Kisan Call Centre</a>
+<input class="rsearch" type="search" placeholder="Search, for example rainfall, soil, boundaries" aria-label="Search resources">
+<section class="rg"><h2>Gujarat government</h2><div>
+<a class="rc" href="https://dag.gujarat.gov.in/Home/WeeklySowingReport" target="_blank" rel="noopener noreferrer"><h3>Directorate of Agriculture, weekly sowing report</h3><p>District sowing progress during the rabi season.</p><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>dag.gujarat.gov.in</span></a>
+</div></section>
+<section class="rg"><h2>Government of India</h2><div>
+<a class="rc" href="https://data.desagri.gov.in" target="_blank" rel="noopener noreferrer"><h3>DES Area, Production and Yield portal</h3><p>District wheat area, production and yield. The labels the models learn from.</p><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>data.desagri.gov.in</span></a>
+<a class="rc" href="https://bhuvan.nrsc.gov.in" target="_blank" rel="noopener noreferrer"><h3>NRSC Bhuvan</h3><p>ISRO land use and land cover (1:250,000), used for the cropland mask. Government-to-Government licence: the rasters must not be redistributed.</p><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>bhuvan.nrsc.gov.in</span></a>
+</div></section>
+<section class="rg"><h2>Satellite, weather and map data</h2><div>
+<a class="rc" href="https://earthengine.google.com" target="_blank" rel="noopener noreferrer"><h3>Google Earth Engine</h3><p>Platform used to process the satellite and weather data.</p><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>earthengine.google.com</span></a>
+<a class="rc" href="https://www.earthdata.nasa.gov" target="_blank" rel="noopener noreferrer"><h3>MODIS products, NASA Earthdata</h3><p>Vegetation indices, evapotranspiration and productivity.</p><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>earthdata.nasa.gov</span></a>
+<a class="rc" href="https://dataspace.copernicus.eu" target="_blank" rel="noopener noreferrer"><h3>Copernicus Data Space</h3><p>Sentinel-1, Sentinel-2 and the GLO-30 elevation model.</p><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>dataspace.copernicus.eu</span></a>
+<a class="rc" href="https://cds.climate.copernicus.eu" target="_blank" rel="noopener noreferrer"><h3>ERA5-Land, Copernicus Climate Data Store</h3><p>Daily temperature and weather reanalysis.</p><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>cds.climate.copernicus.eu</span></a>
+<a class="rc" href="https://www.chc.ucsb.edu/data/chirps" target="_blank" rel="noopener noreferrer"><h3>CHIRPS rainfall</h3><p>Daily rainfall estimates.</p><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>chc.ucsb.edu</span></a>
+<a class="rc" href="https://www.climatologylab.org/terraclimate.html" target="_blank" rel="noopener noreferrer"><h3>TerraClimate</h3><p>Monthly climate and water balance.</p><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>climatologylab.org</span></a>
+<a class="rc" href="https://esa-worldcover.org" target="_blank" rel="noopener noreferrer"><h3>ESA WorldCover</h3><p>Land cover, used for the earlier cropland mask.</p><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>esa-worldcover.org</span></a>
+<a class="rc" href="https://dynamicworld.app" target="_blank" rel="noopener noreferrer"><h3>Dynamic World</h3><p>Near real time land cover.</p><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>dynamicworld.app</span></a>
+<a class="rc" href="https://www.openlandmap.org" target="_blank" rel="noopener noreferrer"><h3>OpenLandMap</h3><p>Soil texture.</p><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>openlandmap.org</span></a>
+<a class="rc" href="https://www.geoboundaries.org" target="_blank" rel="noopener noreferrer"><h3>geoBoundaries</h3><p>State and district boundaries.</p><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>geoboundaries.org</span></a>
+</div></section>
+<p class="rnone" hidden>No resource matches that search.</p>
+</main>
+</div>
+</body></html>

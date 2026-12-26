@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in, Samriddhi</title>
+<link rel="icon" type="image/svg+xml" href="/design/assets/favicon.svg">
+<link rel="stylesheet" href="/design/assets/layout.css">
+<link rel="stylesheet" href="/design/assets/public.css">
+</head>
+<body>
+<div class="auth">
+<section class="side tint">
+  <div><a class="brand" href="/"><img src="/design/assets/logo.svg" alt="Samriddhi"></a></div>
+  <img src="/design/assets/gujarat.svg" alt="District map of Gujarat">
+  <div><h1>Wheat yield forecasts <em>for Gujarat</em></h1><p>District and state estimates, the conditions behind them and reports you can download.</p></div>
+</section>
+<main class="main">
+  <div class="box">
+    <div class="tabs" role="tablist" id="tabs"><button type="button" role="tab" id="tab-in" aria-selected="true">Log in</button><button type="button" role="tab" id="tab-up" aria-selected="false">Sign up</button></div>
+    <h2 id="title">Welcome back</h2>
+    <p class="sub" id="sub">Log in to open the dashboard.</p>
+    <form id="form">
+      <label class="field" id="name-row" hidden>Full name<div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg><input name="name" autocomplete="name" maxlength="80" placeholder="Your name" disabled></div></label>
+      <label class="field">Email<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><input name="email" type="email" autocomplete="username" maxlength="120" placeholder="you@example.com" required></div></label>
+      <label class="field">Password<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg><input name="password" type="password" autocomplete="current-password" maxlength="200" placeholder="Your password" required><button class="eye" id="eye" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></label>
+      <div class="meter" id="meter" data-s="0" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><em id="strength"></em></div>
+      <label class="field" id="confirm-row" hidden>Confirm password<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg><input name="confirm" type="password" autocomplete="new-password" maxlength="200" disabled></div></label>
+      <div id="error" role="alert"></div>
+      <button class="btn solid big go" id="go">Log in</button>
+    </form>
+    <div class="links">
+      <p><span id="ask">Don't have an account?</span> <button class="link" id="swap" type="button">Sign up</button></p>
+      <p id="boss-row"><button class="link" id="boss" type="button">Superadmin login?</button></p>
+    </div>
+  </div>
+</main>
+</div>
+<script>
+var mode = 'signin', $ = function (id) { return document.getElementById(id); }, form = $('form');
+var TEXT = {           // title, button, question, link, line under the title
+  signin: ['Welcome back', 'Log in', "Don't have an account?", 'Sign up', 'Log in to open the dashboard.'],
+  signup: ['Create your account', 'Create account', 'Already have an account?', 'Login instead', 'Takes under a minute.'],
+  admin: ['Superadmin login', 'Log in', 'Not a superadmin?', 'User login', 'For administrators of this site.']
+};
+function show(next) {
+  mode = next;
+  var t = TEXT[mode], signup = mode === 'signup';
+  $('title').textContent = t[0]; $('go').textContent = t[1]; $('ask').textContent = t[2]; $('swap').textContent = t[3];
+  $('sub').textContent = t[4];
+  $('boss-row').hidden = mode !== 'signin';
+  $('tabs').hidden = mode === 'admin';
+  $('tab-in').setAttribute('aria-selected', !signup); $('tab-up').setAttribute('aria-selected', signup);
+  $('confirm-row').hidden = $('meter').hidden = !signup;
+  form.elements.confirm.disabled = !signup; form.elements.confirm.required = signup;
+  form.elements.password.placeholder = signup ? 'At least 8 characters' : 'Your password';
+  $('name-row').hidden = !signup;
+  form.elements.name.disabled = !signup; form.elements.name.required = signup;
+  form.elements.password.minLength = signup ? 8 : 0;
+  form.elements.password.autocomplete = signup ? 'new-password' : 'current-password';
+  $('error').textContent = '';
+}
+$('swap').onclick = function () { show(mode === 'signin' ? 'signup' : 'signin'); };
+$('boss').onclick = function () { show('admin'); };
+$('tab-in').onclick = function () { show('signin'); };
+$('tab-up').onclick = function () { show('signup'); };
+$('eye').onclick = function () {
+  var on = form.elements.password.type === 'password';
+  form.elements.password.type = form.elements.confirm.type = on ? 'text' : 'password';
+  this.setAttribute('aria-pressed', on); this.setAttribute('aria-label', on ? 'Hide password' : 'Show password');
+};
+form.elements.password.oninput = function () {
+  var v = this.value, n = (v.length >= 8) + (/[a-z]/.test(v) && /[A-Z]/.test(v)) + /\d/.test(v) + /[^A-Za-z0-9]/.test(v);
+  $('meter').dataset.s = n; $('strength').textContent = ['', 'Weak', 'Fair', 'Good', 'Strong'][n];
+};
+if (/[?&]mode=signup\b/.test(location.search)) show('signup');
+form.onsubmit = function (e) {
+  e.preventDefault();
+  if (mode === 'signup' && form.elements.password.value !== form.elements.confirm.value) {
+    $('error').textContent = 'Passwords do not match.'; return;
+  }
+  $('go').disabled = true; $('error').textContent = '';
+  var data = Object.fromEntries(new FormData(form));
+  if (mode === 'admin') data.as = 'superadmin';
+  fetch('/api/auth/' + (mode === 'signup' ? 'signup' : 'login'), {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(function (r) { return r.json(); }).then(function (d) {
+    if (d.home) location.href = d.home; else $('error').textContent = d.error;
+  }).catch(function () { $('error').textContent = 'Cannot reach the server.'; })
+    .finally(function () { $('go').disabled = false; });
+};
+</script>
+</body>
+</html>

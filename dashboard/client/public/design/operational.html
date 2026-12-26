@@ -1,195 +1,75 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<title>Wheat yield, operational forecast</title>
+<script src="assets/data.js"></script>
+<title>Operational forecast, Samriddhi</title>
+<link rel="icon" type="image/svg+xml" href="/design/assets/favicon.svg">
 <script src="assets/react.js"></script><script src="assets/react-dom.js"></script><script src="assets/dc-runtime.js"></script>
+<link rel="stylesheet" href="assets/layout.css"><script src="assets/layout.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<style>/* gujarati */
-@font-face {
-  font-family: 'Anek Gujarati';
-  font-style: normal;
-  font-weight: 100 800;
-  font-stretch: 75% 125%;
-  font-display: swap;
-  src: url("assets/font1.woff2") format('woff2');
-  unicode-range: U+0951-0952, U+0964-0965, U+0A80-0AFF, U+200C-200D, U+20B9, U+25CC, U+A830-A839;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Anek Gujarati';
-  font-style: normal;
-  font-weight: 100 800;
-  font-stretch: 75% 125%;
-  font-display: swap;
-  src: url(https://fonts.gstatic.com/s/anekgujarati/v17/l7gZbj5oysqknvkCo2T_8FuiCxJoA4lM.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Anek Gujarati';
-  font-style: normal;
-  font-weight: 100 800;
-  font-stretch: 75% 125%;
-  font-display: swap;
-  src: url("assets/font2.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Anek Latin';
-  font-style: normal;
-  font-weight: 100 800;
-  font-stretch: 75% 125%;
-  font-display: swap;
-  src: url(https://fonts.gstatic.com/s/aneklatin/v11/co3DmWZulTRoU4a8dqrWo6vppkDi.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Anek Latin';
-  font-style: normal;
-  font-weight: 100 800;
-  font-stretch: 75% 125%;
-  font-display: swap;
-  src: url(https://fonts.gstatic.com/s/aneklatin/v11/co3DmWZulTRoU4a8dqrWo6rppkDi.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Anek Latin';
-  font-style: normal;
-  font-weight: 100 800;
-  font-stretch: 75% 125%;
-  font-display: swap;
-  src: url("assets/font3.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic-ext */
-@font-face {
-  font-family: 'Martian Mono';
-  font-style: normal;
-  font-weight: 100 800;
-  font-stretch: 75% 112%;
-  font-display: swap;
-  src: url(https://fonts.gstatic.com/s/martianmono/v6/2V0aKIcADoYhV6w87xrTKjsSCKnIV2U.woff2) format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'Martian Mono';
-  font-style: normal;
-  font-weight: 100 800;
-  font-stretch: 75% 112%;
-  font-display: swap;
-  src: url(https://fonts.gstatic.com/s/martianmono/v6/2V0aKIcADoYhV6w87xrTKjsSAanIV2U.woff2) format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Martian Mono';
-  font-style: normal;
-  font-weight: 100 800;
-  font-stretch: 75% 112%;
-  font-display: swap;
-  src: url(https://fonts.gstatic.com/s/martianmono/v6/2V0aKIcADoYhV6w87xrTKjsSC6nIV2U.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Martian Mono';
-  font-style: normal;
-  font-weight: 100 800;
-  font-stretch: 75% 112%;
-  font-display: swap;
-  src: url("assets/font4.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-</style>
 <style>
 
 body{margin:0}
 button,a,select{font:inherit;color:inherit;text-decoration:none}
 button{cursor:pointer;border:0;background:none;padding:0}
 a:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid #F2C14E;outline-offset:3px}
-@keyframes sway{from{transform:rotate(-1.8deg)}to{transform:rotate(1.8deg)}}
-@keyframes hsway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
-@keyframes growh{from{height:0}}
-@keyframes grow{from{transform:scaleX(0)}}
-@keyframes ping{from{transform:scale(1);opacity:.8}}
-@keyframes fillup{from{height:0}}
-@keyframes wave{to{transform:translateX(-50%)}}
-@keyframes pop{from{transform:scale(.3);opacity:0}}
-@keyframes draw{from{stroke-dashoffset:1}}
-@keyframes scaley{from{transform:scaleY(0)}}
-@keyframes fade{from{opacity:0}}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}}
-@keyframes blink{50%{opacity:.35}}
 .od{display:inline-block;width:.64em;text-align:center;height:1em;line-height:1;overflow:hidden;vertical-align:top}
 .od i{display:block;font-style:normal;height:1em}
-.tab{display:flex;align-items:center;gap:8px;height:68px;padding:0 18px;font-family:'Martian Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5F7366;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.tab{display:flex;align-items:center;gap:8px;height:68px;padding:0 18px;font-family:'Noto Sans',sans-serif;font-size:12px;;text-transform:uppercase;color:#5F7366;border-bottom:2px solid transparent}
 .tab:hover{color:#14231A;border-color:#B7C8B3}
-.eb{font-family:'Martian Mono',monospace;font-size:12px;letter-spacing:.08em;color:#8A6100}
-.lab{font-family:'Martian Mono',monospace;font-size:11.5px;letter-spacing:.08em;color:#5F7366}
-.h2{margin:10px 0 0;font-size:34px;line-height:1.1;font-weight:700;font-stretch:108%;letter-spacing:-.01em}
+.eb{font-family:'Noto Sans',sans-serif;font-size:12px;;color:#8A6100}
+.lab{font-family:'Noto Sans',sans-serif;font-size:11.5px;;color:#5F7366}
+.h2{margin:10px 0 0;font-size:24px;line-height:1.1;font-weight:700;font-stretch:108%;}
 .lead{margin:12px 0 0;font-size:16px;line-height:1.6;color:#4A5E50}
 .card{box-sizing:border-box;background:#F8FAF5;border:1px solid #DDE5D8;border-radius:6px}
-.tag{display:inline-block;padding:7px 12px;border:1px dashed #A9BDA6;border-radius:6px;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.04em;color:#5F7366}
-.chip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:17px;border:1px solid #C9D6C4;font-family:'Martian Mono',monospace;font-size:11.5px;letter-spacing:.05em;color:#4A5E50;transition:border-color .2s,color .2s,background .2s}
+.tag{display:inline-block;padding:7px 12px;border:1px dashed #A9BDA6;border-radius:6px;font-family:'Noto Sans',sans-serif;font-size:11px;;color:#5F7366}
+.chip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:17px;border:1px solid #C9D6C4;font-family:'Noto Sans',sans-serif;font-size:11.5px;;color:#4A5E50}
 .chip:hover{border-color:#F2C14E;color:#14231A}
-.sec{animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards}
-.sv{opacity:0;transition:opacity .2s}
+.sec{}
+.sv{opacity:0}
 .hov:hover .sv{opacity:1}
-@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+@media (prefers-reduced-motion: reduce){*{}}
 
 </style>
 </helmet>
-<div style="width:100%;min-height:3300px;background:#FFFFFF;color:#14231A;font-family:'Anek Latin',system-ui,sans-serif">
+<div class="shell" style="width:100%;min-height:3300px;background:#FFFFFF;color:#14231A;font-family:'Noto Sans',system-ui,sans-serif">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ear" sc-camel-view-box="0 0 30 54"><ellipse cx="15" cy="6" rx="3.400" ry="6"></ellipse><ellipse cx="9" cy="16" rx="3.600" ry="6.400" transform="rotate(-24 9 16)"></ellipse><ellipse cx="21" cy="16" rx="3.600" ry="6.400" transform="rotate(24 21 16)"></ellipse><ellipse cx="9" cy="27" rx="3.600" ry="6.400" transform="rotate(-24 9 27)"></ellipse><ellipse cx="21" cy="27" rx="3.600" ry="6.400" transform="rotate(24 21 27)"></ellipse><ellipse cx="9" cy="38" rx="3.600" ry="6.400" transform="rotate(-24 9 38)"></ellipse><ellipse cx="21" cy="38" rx="3.600" ry="6.400" transform="rotate(24 21 38)"></ellipse><rect x="14" y="40" width="2" height="14"></rect></symbol></defs></svg>
-<header style="border-bottom:1px solid #E3E8DE">
-<div style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:0 40px;min-height:68px;display:flex;flex-wrap:wrap;align-items:center;gap:0 24px">
-<div style="display:flex;align-items:center;gap:12px">
-<svg width="20" height="36" sc-camel-view-box="0 0 30 54" fill="#F2C14E" aria-hidden="true"><use href="#ear"></use></svg>
-<span style="font-family:'Anek Gujarati',sans-serif;font-size:22px;font-weight:700;color:#8A6100">ઘઉં</span>
-<span style="font-size:15px;font-weight:600;letter-spacing:.02em">Gujarat wheat yield</span>
+<aside class="sb">
+<div class="sb-head">
+<a class="sb-logo" href="/design/forecast.html"><img class="full" src="/design/assets/logo.svg" alt="Samriddhi"><img class="mark" src="/design/assets/emblem.svg" alt="Samriddhi"></a>
 </div>
-<div style="flex:1"></div>
-<nav aria-label="Views" style="display:flex;flex-wrap:wrap">
-<a class="tab" href="forecast.html"><span style="opacity:.5">01</span>Forecast map</a>
-<a class="tab" href="operational.html" aria-current="page" style="color:#8A6100;border-color:#F2C14E"><span style="opacity:.6">02</span>Operational forecast</a>
-<a class="tab" href="diagnostics.html"><span style="opacity:.5">03</span>Diagnostics</a>
-<a class="tab" href="model.html"><span style="opacity:.5">04</span>Model accuracy</a>
-</nav>
-</div>
-</header><section style="position:relative;height:450px;overflow:hidden">
-<svg sc-camel-view-box="0 185 1440 135" sc-camel-preserve-aspect-ratio="xMidYMax slice" style="position:absolute;left:0;bottom:0;width:100%;height:135px" aria-hidden="true">
-<circle cx="1130" cy="230" r="120" fill="#FFF1C9"></circle>
-<sc-for list="{{field}}" as="s" hint-placeholder-count="60">
-<g transform="translate({{s.x}} 320)"><g style="transform-box:fill-box;transform-origin:50% 100%;animation:hsway {{s.dur}}s ease-in-out {{s.del}}s infinite alternate"><line x1="0" y1="0" x2="0" y2="{{s.top}}" stroke="{{s.stem}}" stroke-width="{{s.sw}}"></line><use href="#ear" x="{{s.ex}}" y="{{s.ey}}" width="{{s.ew}}" height="{{s.eh}}" fill="{{s.ear}}"></use></g></g>
-</sc-for>
-</svg>
-<div style="position:relative;max-width:1280px;margin:0 auto;box-sizing:border-box;padding:52px 40px 0">
-<div style="font-family:'Anek Gujarati',sans-serif;font-size:17px;font-weight:600;color:#8A6100;letter-spacing:.02em">ગુજરાત · ઓપરેશનલ આગાહી</div>
-<h1 style="margin:12px 0 0;font-size:64px;line-height:.98;font-weight:800;font-stretch:112%;letter-spacing:-.025em;max-width:900px">Operational forecast<span style="display:block;font-weight:300;color:#5A6E5E">— what goes out on 15 January</span></h1>
+<nav class="sb-body" aria-label="Views"><button class="sb-new" type="button" title="New analysis" aria-label="New analysis"><b aria-hidden="true">+</b><span>New analysis</span></button>
+<details open="open"><summary>Forecast</summary><a class="sb-item" href="forecast.html" title="Forecast map" aria-label="Forecast map"><svg sc-camel-view-box="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Forecast map</span></a><a class="sb-item" href="operational.html" title="Operational forecast" aria-label="Operational forecast" aria-current="page"><svg sc-camel-view-box="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-5 3 3 5-7"/></svg><span>Operational forecast</span></a></details>
+<details open="open"><summary>Analysis</summary><a class="sb-item" href="diagnostics.html" title="Diagnostics" aria-label="Diagnostics"><svg sc-camel-view-box="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Diagnostics</span></a></details>
+<details class="sb-admin" open="open"><summary>Superadmin</summary><a class="sb-item sb-admin" href="/admin" title="Model accuracy" aria-label="Model accuracy"><svg sc-camel-view-box="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Model accuracy</span></a></details>
+<details open="open"><summary>Reference</summary><a class="sb-item" href="/design/resources.html" title="Government resources" aria-label="Government resources"><svg sc-camel-view-box="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-7 10 7z"/></svg><span>Government resources</span></a></details></nav>
+<button class="sb-out" type="button">Sign out</button>
+<button class="sb-toggle" type="button" aria-label="Collapse or expand sidebar"><span>&#171; Collapse</span></button>
+</aside>
+<div class="topbar">Gujarat <span aria-hidden="true">&#8250;</span> <b>Operational forecast</b></div><section style="border-bottom:1px solid #E3E8DE;padding-bottom:28px">
+<div style="position:relative;max-width:none;margin:0 auto;box-sizing:border-box;padding:52px 40px 0">
+<div style="font-family:'Noto Sans Gujarati',sans-serif;font-size:17px;font-weight:600;color:#8A6100;">ગુજરાત · ઓપરેશનલ આગાહી</div>
+<h1 style="margin:8px 0 0;font-size:30px;line-height:1.3;font-weight:700">Operational forecast<span style="display:block;margin-top:2px;font-family:'Noto Sans',sans-serif;font-size:17px;font-weight:400;color:#5A6E5E">What goes out on 15 January</span></h1>
 <p style="margin:20px 0 0;font-size:17px;line-height:1.55;color:#4A5E50;max-width:580px">The state figure, how wide its interval is and why, and the only external check this system has. District rows sum to the state row.</p>
 </div>
 </section>
-<main style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:56px 40px 96px">
+<main style="max-width:none;margin:0 auto;box-sizing:border-box;padding:56px 40px 96px">
 
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px"><div style="max-width:620px"><div class="eb">STATE FORECAST · 2025–2026</div><h2 class="h2">Issued 15 January</h2><p class="lead">Coherent by construction: district rows sum to this state row.</p></div></div>
 
 <div class="card sec" style="margin-top:28px;padding:32px 34px 34px">
 <div style="display:flex;flex-wrap:wrap;gap:28px 16px">
-<div style="flex:1.5 1 300px;padding-right:24px">
+<div style="flex:1.5 1 200px;padding-right:24px">
 <div class="lab">FORECAST YIELD</div>
-<div style="display:flex;align-items:flex-end;gap:12px;margin-top:14px;color:#8A6100"><div style="display:inline-flex;font-size:104px;line-height:1;font-weight:800;font-stretch:108%;letter-spacing:-.03em;color:inherit"><sc-for list="{{oF}}" as="d" hint-placeholder-count="5"><sc-if value="{{d.dig}}" hint-placeholder-val="{{ true }}"><span class="od"><span style="display:block;transform:translateY({{d.y}}em);transition:transform 1.8s cubic-bezier(.16,1,.3,1) {{d.del}}ms"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></sc-if><sc-if value="{{d.nd}}" hint-placeholder-val="{{ false }}"><span>{{d.ch}}</span></sc-if></sc-for></div><span style="font-size:22px;font-weight:600;margin-bottom:10px;color:#4A5E50">t/ha</span></div>
+<div style="display:flex;align-items:flex-end;gap:12px;margin-top:14px;color:#8A6100"><div style="display:inline-flex;font-size:72px;line-height:1;font-weight:700;font-stretch:108%;;color:inherit"><sc-for list="{{oF}}" as="d" hint-placeholder-count="5"><sc-if value="{{d.dig}}" hint-placeholder-val="{{ true }}"><span class="od"><span style="display:block;transform:translateY({{d.y}}em)"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></sc-if><sc-if value="{{d.nd}}" hint-placeholder-val="{{ false }}"><span>{{d.ch}}</span></sc-if></sc-for></div><span style="font-size:22px;font-weight:600;margin-bottom:10px;color:#4A5E50">t/ha</span></div>
 <div style="margin-top:10px;font-size:15px;color:#4A5E50">29 districts</div>
 </div>
 <div style="flex:1 1 200px;padding-left:24px;border-left:1px solid #E6ECE1">
 <div class="lab">90% INTERVAL</div>
-<div style="margin-top:14px;font-size:36px;line-height:1;font-weight:700;font-stretch:108%;letter-spacing:-.01em;white-space:nowrap">2.210 – 4.395</div>
+<div style="margin-top:14px;font-size:36px;line-height:1;font-weight:700;font-stretch:108%;;white-space:nowrap">2.210 – 4.395</div>
 <div style="margin-top:12px;font-size:15px;color:#4A5E50">±1.093 t/ha</div>
 </div>
 <div style="flex:1 1 180px;padding-left:24px;border-left:1px solid #E6ECE1">
@@ -207,68 +87,68 @@ a:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid #F2C
 <div style="position:relative;margin-top:44px;height:176px" role="img" aria-label="Forecast 3.303 with a 90 percent interval from 2.210 to 4.395 and a trend of 3.157">
 <sc-for list="{{ ax }}" as="a" hint-placeholder-count="7">
 <div style="position:absolute;left:{{ a.at }}%;top:34px;bottom:34px;border-left:1px dotted #E8EDE4"></div>
-<div style="position:absolute;left:{{ a.at }}%;bottom:6px;transform:translateX(-50%);font-family:'Martian Mono',monospace;font-size:11px;color:#7A8D80">{{ a.label }}</div>
+<div style="position:absolute;left:{{ a.at }}%;bottom:6px;transform:translateX(-50%);font-family:'Noto Sans',sans-serif;font-size:11px;color:#7A8D80">{{ a.label }}</div>
 </sc-for>
-<div style="position:absolute;left:{{ b.oL }}%;width:{{ b.oW }}%;top:62px;height:48px;border-radius:24px;background:repeating-linear-gradient(135deg,rgba(242,193,78,.20) 0 6px,rgba(242,193,78,.09) 6px 12px);border:1px solid #6A5424;box-sizing:border-box;transform-origin:{{ b.org }}% 50%;animation:grow 1.6s cubic-bezier(.3,.8,.2,1) .6s backwards"></div>
-<div style="position:absolute;left:{{ b.iL }}%;width:{{ b.iW }}%;top:70px;height:32px;border-radius:16px;background:#8A6A1E;opacity:.9;transform-origin:{{ b.org }}% 50%;animation:grow 1.2s cubic-bezier(.3,.8,.2,1) .9s backwards"></div>
+<div style="position:absolute;left:{{ b.oL }}%;width:{{ b.oW }}%;top:62px;height:48px;border-radius:24px;background:repeating-linear-gradient(135deg,rgba(242,193,78,.20) 0 6px,rgba(242,193,78,.09) 6px 12px);border:1px solid #6A5424;box-sizing:border-box;transform-origin:{{ b.org }}% 50%"></div>
+<div style="position:absolute;left:{{ b.iL }}%;width:{{ b.iW }}%;top:70px;height:32px;border-radius:16px;background:#8A6A1E;opacity:.9;transform-origin:{{ b.org }}% 50%"></div>
 <div style="position:absolute;left:{{ b.tAt }}%;top:48px;height:76px;border-left:2px dashed #6A5430"></div>
-<div style="position:absolute;left:{{ b.tAt }}%;top:20px;transform:translateX(-102%);padding-right:8px;white-space:nowrap;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.05em;color:#6A5430">TREND 3.157</div>
-<div style="position:absolute;left:{{ b.fAt }}%;top:0;transform:translateX(-50%)"><svg width="26" height="46" sc-camel-view-box="0 0 30 54" fill="#F2B705" aria-hidden="true" style="display:block;transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite alternate"><use href="#ear"></use></svg></div>
+<div style="position:absolute;left:{{ b.tAt }}%;top:20px;transform:translateX(-102%);padding-right:8px;white-space:nowrap;font-family:'Noto Sans',sans-serif;font-size:11px;;color:#6A5430">TREND 3.157</div>
+<div style="position:absolute;left:{{ b.fAt }}%;top:0;transform:translateX(-50%)"><span style="display:block;width:12px;height:12px;background:#F2B705;transform:rotate(45deg)"></span></div>
 <div style="position:absolute;left:{{ b.fAt }}%;top:46px;height:80px;border-left:2px solid #F2B705"></div>
-<div style="position:absolute;left:{{ b.fAt }}%;top:6px;padding-left:22px;white-space:nowrap;font-family:'Martian Mono',monospace;font-size:12px;letter-spacing:.05em;color:#8A6100">FORECAST 3.303</div>
-<div style="position:absolute;left:{{ b.oL }}%;top:118px;transform:translateX(-50%);font-family:'Martian Mono',monospace;font-size:11.500px;color:#3E3422">2.210</div>
-<div style="position:absolute;left:{{ b.oR }}%;top:118px;transform:translateX(-50%);font-family:'Martian Mono',monospace;font-size:11.500px;color:#3E3422">4.395</div>
-<div style="position:absolute;left:{{ b.iR }}%;top:118px;transform:translateX(-50%);font-family:'Martian Mono',monospace;font-size:11px;color:#8A6100">3.869</div>
-<div style="position:absolute;left:{{ b.iL }}%;top:118px;transform:translateX(-50%);font-family:'Martian Mono',monospace;font-size:11px;color:#8A6100">2.737</div>
+<div style="position:absolute;left:{{ b.fAt }}%;top:6px;padding-left:22px;white-space:nowrap;font-family:'Noto Sans',sans-serif;font-size:12px;;color:#8A6100">FORECAST 3.303</div>
+<div style="position:absolute;left:{{ b.oL }}%;top:118px;transform:translateX(-50%);font-family:'Noto Sans',sans-serif;font-size:11.500px;color:#3E3422">2.210</div>
+<div style="position:absolute;left:{{ b.oR }}%;top:118px;transform:translateX(-50%);font-family:'Noto Sans',sans-serif;font-size:11.500px;color:#3E3422">4.395</div>
+<div style="position:absolute;left:{{ b.iR }}%;top:118px;transform:translateX(-50%);font-family:'Noto Sans',sans-serif;font-size:11px;color:#8A6100">3.869</div>
+<div style="position:absolute;left:{{ b.iL }}%;top:118px;transform:translateX(-50%);font-family:'Noto Sans',sans-serif;font-size:11px;color:#8A6100">2.737</div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:6px;font-size:14px;color:#4A5E50">
 <span style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:12px;border-radius:6px;background:#8A6A1E"></span>before drift widening</span>
 <span style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:12px;border-radius:6px;background:repeating-linear-gradient(135deg,rgba(242,193,78,.35) 0 4px,rgba(242,193,78,.12) 4px 8px);border:1px solid #6A5424;box-sizing:border-box"></span>90% interval</span>
-<span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.04em;color:#5F7366">INNER BAND = ±1.093 ÷ 1.93</span>
+<span style="font-family:'Noto Sans',sans-serif;font-size:11px;;color:#5F7366">INNER BAND = ±1.093 ÷ 1.93</span>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">
-<span style="display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:17px;border:1px solid #D2693A;color:#B84E12;font-size:14.500px"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="currentColor" aria-hidden="true" style="animation:blink 2.4s ease-in-out infinite"><path d="M12 3 2 21h20Z"></path></svg>strong drift</span>
+<span style="display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:17px;border:1px solid #D2693A;color:#B84E12;font-size:14.500px"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="currentColor" aria-hidden="true" style=""><path d="M12 3 2 21h20Z"></path></svg>strong drift</span>
 <span style="display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:17px;border:1px solid #2F8A47;color:#1E7F37;font-size:14.500px"><svg width="10" height="10" sc-camel-view-box="0 0 10 10" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="5"></circle></svg>gate not triggered</span>
 </div>
 </div>
 
 <div style="margin-top:80px">
-<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px"><div style="max-width:620px"><div class="eb">EXTERNAL CHECK</div><h2 class="h2">Validation against published DES yields</h2><p class="lead">The only external check this system has. Three seasons.</p></div><span class="tag" style="max-width:300px;line-height:1.5">LAYOUT PREVIEW · 25–26 FORECAST AND INTERVAL ARE REAL, THE REST ILLUSTRATIVE</span></div>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px"><div style="max-width:620px"><div class="eb">EXTERNAL CHECK</div><h2 class="h2">Validation against published DES yields</h2><p class="lead">The only external check this system has. Three seasons.</p></div></div>
 </div>
 
 <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:28px">
-<div class="card" style="flex:1 1 260px;padding:22px 26px 24px"><div class="lab">FORECAST RMSE</div><div style="margin-top:14px;font-size:48px;line-height:1;font-weight:800;font-stretch:108%;letter-spacing:-.02em;color:#B84E12">0.1159<span style="font-size:18px;font-weight:500;color:#4A5E50"> t/ha</span></div><div style="margin-top:12px;font-size:15px;color:#4A5E50">bias +0.090</div></div>
-<div class="card" style="flex:1 1 260px;padding:22px 26px 24px"><div class="lab">TREND-ONLY RMSE</div><div style="margin-top:14px;font-size:48px;line-height:1;font-weight:800;font-stretch:108%;letter-spacing:-.02em;color:#1E7F37">0.0536<span style="font-size:18px;font-weight:500;color:#4A5E50"> t/ha</span></div><div style="margin-top:12px;font-size:15px;color:#4A5E50">bias +0.042</div></div>
-<div class="card" style="flex:1 1 260px;padding:22px 26px 24px"><div class="lab">INTERVAL COVERAGE</div><div style="margin-top:14px;font-size:48px;line-height:1;font-weight:800;font-stretch:108%;letter-spacing:-.02em;color:#1E7F37">3/3</div><div style="margin-top:12px;font-size:15px;color:#4A5E50">actual fell inside the 90% band</div></div>
+<div class="card" style="flex:1 1 260px;padding:22px 26px 24px"><div class="lab">FORECAST RMSE</div><div style="margin-top:14px;font-size:48px;line-height:1;font-weight:700;font-stretch:108%;;color:#B84E12">0.1159<span style="font-size:18px;font-weight:500;color:#4A5E50"> t/ha</span></div><div style="margin-top:12px;font-size:15px;color:#4A5E50">bias +0.090</div></div>
+<div class="card" style="flex:1 1 260px;padding:22px 26px 24px"><div class="lab">TREND-ONLY RMSE</div><div style="margin-top:14px;font-size:48px;line-height:1;font-weight:700;font-stretch:108%;;color:#1E7F37">0.0536<span style="font-size:18px;font-weight:500;color:#4A5E50"> t/ha</span></div><div style="margin-top:12px;font-size:15px;color:#4A5E50">bias +0.042</div></div>
+<div class="card" style="flex:1 1 260px;padding:22px 26px 24px"><div class="lab">INTERVAL COVERAGE</div><div style="margin-top:14px;font-size:48px;line-height:1;font-weight:700;font-stretch:108%;;color:#1E7F37">3/3</div><div style="margin-top:12px;font-size:15px;color:#4A5E50">actual fell inside the 90% band</div></div>
 </div>
 
 <div class="card" style="margin-top:16px;padding:28px 32px 22px">
 <div style="display:flex;gap:12px">
 <div style="position:relative;flex:0 0 34px;height:280px">
-<sc-for list="{{ vy }}" as="y" hint-placeholder-count="5"><span style="position:absolute;right:0;bottom:{{ y.at }}px;margin-bottom:-8px;font-family:'Martian Mono',monospace;font-size:11px;line-height:16px;color:#5F7366">{{ y.label }}</span></sc-for>
+<sc-for list="{{ vy }}" as="y" hint-placeholder-count="5"><span style="position:absolute;right:0;bottom:{{ y.at }}px;margin-bottom:-8px;font-family:'Noto Sans',sans-serif;font-size:11px;line-height:16px;color:#5F7366">{{ y.label }}</span></sc-for>
 </div>
 <div style="position:relative;flex:1;min-width:0;height:280px">
 <sc-for list="{{ vy }}" as="y" hint-placeholder-count="5"><div style="position:absolute;left:0;right:0;bottom:{{ y.at }}px;border-top:1px dotted #E8EDE4"></div></sc-for>
 <div style="position:absolute;inset:0;display:flex">
 <sc-for list="{{ vs }}" as="s" hint-placeholder-count="3">
 <div class="hov" style="position:relative;flex:1">
-<div style="position:absolute;left:50%;margin-left:-34px;width:68px;bottom:{{ s.lo }}px;height:{{ s.span }}px;border-radius:34px;background:repeating-linear-gradient(135deg,rgba(242,193,78,.20) 0 6px,rgba(242,193,78,.08) 6px 12px);border:1px solid #6A5424;box-sizing:border-box;transform-origin:50% 100%;animation:fillup 1.2s cubic-bezier(.3,.8,.2,1) {{ s.del }}ms backwards"></div>
+<div style="position:absolute;left:50%;margin-left:-34px;width:68px;bottom:{{ s.lo }}px;height:{{ s.span }}px;border-radius:34px;background:repeating-linear-gradient(135deg,rgba(242,193,78,.20) 0 6px,rgba(242,193,78,.08) 6px 12px);border:1px solid #6A5424;box-sizing:border-box;transform-origin:50% 100%"></div>
 <div style="position:absolute;left:50%;margin-left:-24px;width:48px;bottom:{{ s.tr }}px;border-top:2px dashed #6A5430"></div>
-<div style="position:absolute;left:50%;bottom:{{ s.fc }}px;margin-left:-11px;animation:fade .6s ease {{ s.del2 }}ms backwards"><svg width="22" height="40" sc-camel-view-box="0 0 30 54" fill="#F2B705" aria-hidden="true" style="display:block"><use href="#ear"></use></svg></div>
-<div style="position:absolute;left:50%;bottom:{{ s.ac }}px;margin-left:-8px;margin-bottom:-8px;width:16px;height:16px;border-radius:8px;background:#58C06F;border:2px solid #14231A;box-shadow:0 0 0 2px #58C06F;box-sizing:border-box;animation:pop .5s ease {{ s.del2 }}ms backwards"></div>
-<div style="position:absolute;left:50%;margin-left:44px;bottom:{{ s.fc }}px;font-family:'Martian Mono',monospace;font-size:11.500px;color:#8A6100">{{ s.fv }}</div>
-<div style="position:absolute;left:50%;margin-left:44px;bottom:{{ s.ac }}px;margin-bottom:-18px;font-family:'Martian Mono',monospace;font-size:11.500px;color:#1E7F37">{{ s.av }}</div>
-<div class="sv" style="position:absolute;left:50%;margin-left:-60px;width:120px;text-align:center;bottom:{{ s.hi }}px;margin-bottom:6px;font-family:'Martian Mono',monospace;font-size:11px;color:#3E3422">{{ s.range }}</div>
+<div style="position:absolute;left:50%;bottom:{{ s.fc }}px;margin-left:-6px"><span style="display:block;width:12px;height:12px;background:#F2B705;transform:rotate(45deg)"></span></div>
+<div style="position:absolute;left:50%;bottom:{{ s.ac }}px;margin-left:-8px;margin-bottom:-8px;width:16px;height:16px;border-radius:8px;background:#58C06F;border:2px solid #14231A;box-shadow:0 0 0 2px #58C06F;box-sizing:border-box"></div>
+<div style="position:absolute;left:50%;margin-left:44px;bottom:{{ s.fc }}px;font-family:'Noto Sans',sans-serif;font-size:11.500px;color:#8A6100">{{ s.fv }}</div>
+<div style="position:absolute;left:50%;margin-left:44px;bottom:{{ s.ac }}px;margin-bottom:-18px;font-family:'Noto Sans',sans-serif;font-size:11.500px;color:#1E7F37">{{ s.av }}</div>
+<div class="sv" style="position:absolute;left:50%;margin-left:-60px;width:120px;text-align:center;bottom:{{ s.hi }}px;margin-bottom:6px;font-family:'Noto Sans',sans-serif;font-size:11px;color:#3E3422">{{ s.range }}</div>
 </div>
 </sc-for>
 </div>
 </div>
 </div>
 <div style="display:flex;margin:12px 0 0 46px">
-<sc-for list="{{ vs }}" as="s" hint-placeholder-count="3"><div style="flex:1;text-align:center;font-family:'Martian Mono',monospace;font-size:12px;color:#4A5E50">{{ s.label }}</div></sc-for>
+<sc-for list="{{ vs }}" as="s" hint-placeholder-count="3"><div style="flex:1;text-align:center;font-family:'Noto Sans',sans-serif;font-size:12px;color:#4A5E50">{{ s.label }}</div></sc-for>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:20px;font-size:14px;color:#4A5E50">
-<span style="display:flex;align-items:center;gap:8px"><svg width="10" height="18" sc-camel-view-box="0 0 30 54" fill="#F2B705" aria-hidden="true"><use href="#ear"></use></svg>Model forecast</span>
+<span style="display:flex;align-items:center;gap:8px"><span style="display:block;width:12px;height:12px;background:#F2B705;transform:rotate(45deg)"></span>Model forecast</span>
 <span style="display:flex;align-items:center;gap:8px"><span style="width:12px;height:12px;border-radius:6px;background:#58C06F"></span>DES actual</span>
 <span style="display:flex;align-items:center;gap:8px"><span style="width:18px;border-top:2px dashed #6A5430"></span>Trend</span>
 <span style="display:flex;align-items:center;gap:8px"><span style="width:18px;height:12px;border-radius:6px;border:1px solid #6A5424;background:rgba(242,193,78,.15);box-sizing:border-box"></span>90% interval</span>
@@ -287,14 +167,14 @@ a:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid #F2C
 <div class="card" style="margin-top:28px;padding:30px 32px 24px">
 <div style="position:relative;padding:0 0 34px 92px">
 <div style="position:relative;height:150px">
-<sc-for list="{{ cs.ticks }}" as="t" hint-placeholder-count="5"><div style="position:absolute;left:{{ t.at }}%;top:0;bottom:0;border-left:1px dotted #E8EDE4"></div><div style="position:absolute;left:{{ t.at }}%;bottom:-30px;transform:translateX(-50%);font-family:'Martian Mono',monospace;font-size:11px;color:#7A8D80">{{ t.label }}</div></sc-for>
-<div style="position:absolute;left:0;top:16px;height:44px;width:{{ cs.tw }}%;background:#9A7B4F;border-radius:0 6px 6px 0;transform-origin:left;animation:grow 1.2s cubic-bezier(.3,.8,.2,1) .5s backwards"></div>
-<div style="position:absolute;left:{{ cs.tw }}%;top:16px;margin-left:12px;line-height:44px;font-family:'Martian Mono',monospace;font-size:13px;color:#6A5430">3.157</div>
-<div style="position:absolute;left:0;top:86px;height:44px;width:{{ cs.tw }}%;background:#9A7B4F;border-radius:0 0 0 6px;transform-origin:left;animation:grow 1.2s cubic-bezier(.3,.8,.2,1) .8s backwards"></div>
-<div style="position:absolute;left:{{ cs.tw }}%;top:86px;height:44px;width:{{ cs.gw }}%;background:repeating-linear-gradient(135deg,#F2C14E 0 5px,#B58F2A 5px 10px);border-radius:0 6px 6px 0;transform-origin:left;animation:grow .9s cubic-bezier(.3,.8,.2,1) 1.7s backwards"></div>
-<div style="position:absolute;left:{{ cs.fw }}%;top:86px;margin-left:12px;line-height:44px;font-family:'Martian Mono',monospace;font-size:13px;color:#8A6100">3.303</div>
+<sc-for list="{{ cs.ticks }}" as="t" hint-placeholder-count="5"><div style="position:absolute;left:{{ t.at }}%;top:0;bottom:0;border-left:1px dotted #E8EDE4"></div><div style="position:absolute;left:{{ t.at }}%;bottom:-30px;transform:translateX(-50%);font-family:'Noto Sans',sans-serif;font-size:11px;color:#7A8D80">{{ t.label }}</div></sc-for>
+<div style="position:absolute;left:0;top:16px;height:44px;width:{{ cs.tw }}%;background:#9A7B4F;border-radius:0 6px 6px 0;transform-origin:left"></div>
+<div style="position:absolute;left:{{ cs.tw }}%;top:16px;margin-left:12px;line-height:44px;font-family:'Noto Sans',sans-serif;font-size:13px;color:#6A5430">3.157</div>
+<div style="position:absolute;left:0;top:86px;height:44px;width:{{ cs.tw }}%;background:#9A7B4F;border-radius:0 0 0 6px;transform-origin:left"></div>
+<div style="position:absolute;left:{{ cs.tw }}%;top:86px;height:44px;width:{{ cs.gw }}%;background:repeating-linear-gradient(135deg,#F2C14E 0 5px,#B58F2A 5px 10px);border-radius:0 6px 6px 0;transform-origin:left"></div>
+<div style="position:absolute;left:{{ cs.fw }}%;top:86px;margin-left:12px;line-height:44px;font-family:'Noto Sans',sans-serif;font-size:13px;color:#8A6100">3.303</div>
 <div style="position:absolute;left:{{ cs.tw }}%;top:60px;height:26px;border-left:1.500px dashed #8A6A1E"></div>
-<div style="position:absolute;left:{{ cs.tw }}%;top:62px;margin-left:10px;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.04em;color:#8A6100;animation:fade .6s ease 2.4s backwards">+0.146 SATELLITE SIGNAL</div>
+<div style="position:absolute;left:{{ cs.tw }}%;top:62px;margin-left:10px;font-family:'Noto Sans',sans-serif;font-size:11px;;color:#8A6100">+0.146 SATELLITE SIGNAL</div>
 </div>
 <div style="position:absolute;left:0;top:16px;width:80px;line-height:44px;text-align:right;font-size:15px;font-weight:600;color:#6A5430">Trend</div>
 <div style="position:absolute;left:0;top:86px;width:80px;line-height:44px;text-align:right;font-size:15px;font-weight:600;color:#8A6100">Forecast</div>
@@ -303,34 +183,34 @@ a:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid #F2C
 </div>
 
 <div style="margin-top:80px">
-<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px"><div style="max-width:620px"><div class="eb">MODEL COMPARISON · 18 SEASONS, LEAVE-ONE-YEAR-OUT</div><h2 class="h2">Anomaly R² after removing each district's own trend</h2><p class="lead">Higher is better; 0 means no better than the trend. Coherent means district forecasts sum exactly to the state figure, a requirement for official statistics.</p></div><span class="tag" style="max-width:300px;line-height:1.5">VALUES READ OFF THE CHART · APPROXIMATE</span></div>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px"><div style="max-width:620px"><div class="eb">MODEL COMPARISON · 18 SEASONS, LEAVE-ONE-YEAR-OUT</div><h2 class="h2">Anomaly R² after removing each district's own trend</h2><p class="lead">Higher is better; 0 means no better than the trend. Coherent means district forecasts sum exactly to the state figure, a requirement for official statistics.</p></div></div>
 </div>
 
 <div class="card" style="margin-top:28px;padding:28px 32px 24px">
 <div style="display:flex;gap:12px">
 <div style="position:relative;flex:0 0 40px;height:300px">
-<sc-for list="{{ my }}" as="y" hint-placeholder-count="5"><span style="position:absolute;right:0;bottom:{{ y.at }}px;margin-bottom:-8px;font-family:'Martian Mono',monospace;font-size:11px;line-height:16px;color:#5F7366">{{ y.label }}</span></sc-for>
+<sc-for list="{{ my }}" as="y" hint-placeholder-count="5"><span style="position:absolute;right:0;bottom:{{ y.at }}px;margin-bottom:-8px;font-family:'Noto Sans',sans-serif;font-size:11px;line-height:16px;color:#5F7366">{{ y.label }}</span></sc-for>
 </div>
 <div style="position:relative;flex:1;min-width:0;height:300px">
 <sc-for list="{{ my }}" as="y" hint-placeholder-count="5"><div style="position:absolute;left:0;right:0;bottom:{{ y.at }}px;border-top:1px dotted #E8EDE4"></div></sc-for>
 <div style="position:absolute;left:0;right:0;bottom:{{ mZero }}px;border-top:1.500px solid #B7C8B3"></div>
 <div style="position:absolute;left:0;right:0;bottom:{{ mCeil }}px;border-top:1.500px dashed #F2C14E"></div>
-<div style="position:absolute;right:0;bottom:{{ mCeil }}px;margin-bottom:5px;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.05em;color:#8A6100">CEILING 0.24</div>
+<div style="position:absolute;right:0;bottom:{{ mCeil }}px;margin-bottom:5px;font-family:'Noto Sans',sans-serif;font-size:11px;;color:#8A6100">CEILING 0.24</div>
 <div style="position:absolute;inset:0;display:flex">
 <sc-for list="{{ mg }}" as="g" hint-placeholder-count="5">
 <div class="hov" style="position:relative;flex:1;background:{{ g.bg }}">
-<div style="position:absolute;left:50%;margin-left:-44px;width:38px;bottom:{{ g.d.y }}px;height:{{ g.d.h }}px;background:#46A35E;border-radius:3px 3px 0 0;transform-origin:50% {{ g.d.org }};animation:scaley 1s cubic-bezier(.3,.9,.4,1) {{ g.d.del }}ms backwards"></div>
-<div style="position:absolute;left:50%;margin-left:6px;width:38px;bottom:{{ g.s.y }}px;height:{{ g.s.h }}px;background:#F2C14E;border-radius:3px 3px 0 0;transform-origin:50% {{ g.s.org }};animation:scaley 1s cubic-bezier(.3,.9,.4,1) {{ g.s.del }}ms backwards"></div>
-<div class="sv" style="position:absolute;left:50%;margin-left:-44px;bottom:{{ g.d.top }}px;width:38px;margin-bottom:5px;text-align:center;font-family:'Martian Mono',monospace;font-size:10.500px;color:#2A7A3F">{{ g.d.v }}</div>
-<div class="sv" style="position:absolute;left:50%;margin-left:6px;bottom:{{ g.s.top }}px;width:38px;margin-bottom:5px;text-align:center;font-family:'Martian Mono',monospace;font-size:10.500px;color:#8A6100">{{ g.s.v }}</div>
-<sc-if value="{{ g.dep }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:50%;transform:translateX(-50%);top:-2px;padding:3px 9px;border-radius:10px;background:#F2C14E;color:#14231A;font-family:'Martian Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.06em">DEPLOYED</div></sc-if>
+<div style="position:absolute;left:50%;margin-left:-44px;width:38px;bottom:{{ g.d.y }}px;height:{{ g.d.h }}px;background:#46A35E;border-radius:3px 3px 0 0;transform-origin:50% {{ g.d.org }}"></div>
+<div style="position:absolute;left:50%;margin-left:6px;width:38px;bottom:{{ g.s.y }}px;height:{{ g.s.h }}px;background:#F2C14E;border-radius:3px 3px 0 0;transform-origin:50% {{ g.s.org }}"></div>
+<div class="sv" style="position:absolute;left:50%;margin-left:-44px;bottom:{{ g.d.top }}px;width:38px;margin-bottom:5px;text-align:center;font-family:'Noto Sans',sans-serif;font-size:10.500px;color:#2A7A3F">{{ g.d.v }}</div>
+<div class="sv" style="position:absolute;left:50%;margin-left:6px;bottom:{{ g.s.top }}px;width:38px;margin-bottom:5px;text-align:center;font-family:'Noto Sans',sans-serif;font-size:10.500px;color:#8A6100">{{ g.s.v }}</div>
+<sc-if value="{{ g.dep }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:50%;transform:translateX(-50%);top:-2px;padding:3px 9px;border-radius:10px;background:#F2C14E;color:#14231A;font-family:'Noto Sans',sans-serif;font-size:10px;font-weight:700;">DEPLOYED</div></sc-if>
 </div>
 </sc-for>
 </div>
 </div>
 </div>
 <div style="display:flex;margin:12px 0 0 52px">
-<sc-for list="{{ mg }}" as="g" hint-placeholder-count="5"><div style="flex:1;text-align:center;font-family:'Martian Mono',monospace;font-size:13px;color:{{ g.nc }}">{{ g.name }}</div></sc-for>
+<sc-for list="{{ mg }}" as="g" hint-placeholder-count="5"><div style="flex:1;text-align:center;font-family:'Noto Sans',sans-serif;font-size:13px;color:{{ g.nc }}">{{ g.name }}</div></sc-for>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px;font-size:14px;color:#4A5E50">
 <span style="display:flex;align-items:center;gap:8px"><span style="width:12px;height:12px;border-radius:2px;background:#46A35E"></span>R² district</span>
@@ -341,7 +221,7 @@ a:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid #F2C
 <div class="card" style="margin-top:16px;padding:26px 32px 28px">
 <div class="lab">WHAT CAN BE PREDICTED AT DISTRICT SCALE</div>
 <div style="display:flex;height:54px;margin-top:16px;border-radius:6px;overflow:hidden;font-size:14.500px;font-weight:600">
-<div style="flex:0 0 23.7%;background:#F2C14E;color:#14231A;display:flex;align-items:center;padding:0 14px;box-sizing:border-box;transform-origin:left;animation:grow 1.2s cubic-bezier(.3,.8,.2,1) .4s backwards">23.7%</div>
+<div style="flex:0 0 23.7%;background:#F2C14E;color:#14231A;display:flex;align-items:center;padding:0 14px;box-sizing:border-box;transform-origin:left">23.7%</div>
 <div style="flex:1;background:#E3E8DE;color:#4A5E50;display:flex;align-items:center;padding:0 16px;border:1px solid #C9D6C4;border-left:0;box-sizing:border-box">76.3%</div>
 </div>
 <div style="display:flex;margin-top:12px;font-size:14.500px;line-height:1.5;color:#4A5E50;gap:20px">
@@ -352,31 +232,31 @@ a:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid #F2C
 </div>
 
 <div style="margin-top:80px">
-<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px"><div style="max-width:620px"><div class="eb">INTERVAL CALIBRATION</div><h2 class="h2">Calibration by district size</h2><p class="lead">Mondrian conformal bands: each size group gets its own width, calibrated on 18 seasons.</p></div><span class="tag" style="max-width:300px;line-height:1.5">VALUES READ OFF THE CHART · APPROXIMATE</span></div>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px"><div style="max-width:620px"><div class="eb">INTERVAL CALIBRATION</div><h2 class="h2">Calibration by district size</h2><p class="lead">Mondrian conformal bands: each size group gets its own width, calibrated on 18 seasons.</p></div></div>
 </div>
 
 <div class="card" style="margin-top:28px;padding:28px 32px 22px">
 <div style="display:flex;gap:12px">
 <div style="position:relative;flex:0 0 34px;height:240px">
-<sc-for list="{{ cy }}" as="y" hint-placeholder-count="5"><span style="position:absolute;right:0;bottom:{{ y.at }}px;margin-bottom:-8px;font-family:'Martian Mono',monospace;font-size:11px;line-height:16px;color:#5F7366">{{ y.label }}</span></sc-for>
-<span style="position:absolute;left:-30px;top:100px;transform:rotate(-90deg);transform-origin:left top;white-space:nowrap;font-family:'Martian Mono',monospace;font-size:10.500px;letter-spacing:.06em;color:#7A8D80;display:none">% COVERED</span>
+<sc-for list="{{ cy }}" as="y" hint-placeholder-count="5"><span style="position:absolute;right:0;bottom:{{ y.at }}px;margin-bottom:-8px;font-family:'Noto Sans',sans-serif;font-size:11px;line-height:16px;color:#5F7366">{{ y.label }}</span></sc-for>
+<span style="position:absolute;left:-30px;top:100px;transform:rotate(-90deg);transform-origin:left top;white-space:nowrap;font-family:'Noto Sans',sans-serif;font-size:10.500px;;color:#7A8D80;display:none">% COVERED</span>
 </div>
 <div style="position:relative;flex:1;min-width:0;height:240px">
 <div style="position:absolute;inset:0;display:flex;justify-content:space-around">
 <sc-for list="{{ cq }}" as="q" hint-placeholder-count="4">
 <div style="position:relative;width:96px;height:100%">
 <div style="position:absolute;inset:0;background-image:radial-gradient(circle,#E6ECE1 3.400px,transparent 3.800px);background-size:12px 12px;background-position:left bottom"></div>
-<div style="position:absolute;left:0;right:0;bottom:0;height:{{ q.h }}px;background-image:radial-gradient(circle,#58C06F 3.400px,transparent 3.800px);background-size:12px 12px;background-position:left bottom;animation:fillup 1.2s steps({{ q.rows }},end) {{ q.del }}ms backwards"></div>
-<div style="position:absolute;left:0;right:0;bottom:{{ q.h }}px;margin-bottom:7px;text-align:center;font-family:'Martian Mono',monospace;font-size:12px;font-weight:600">{{ q.v }}%</div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:{{ q.h }}px;background-image:radial-gradient(circle,#58C06F 3.400px,transparent 3.800px);background-size:12px 12px;background-position:left bottom"></div>
+<div style="position:absolute;left:0;right:0;bottom:{{ q.h }}px;margin-bottom:7px;text-align:center;font-family:'Noto Sans',sans-serif;font-size:12px;font-weight:600">{{ q.v }}%</div>
 </div>
 </sc-for>
 </div>
 <div style="position:absolute;left:0;right:0;bottom:{{ cTarget }}px;border-top:1.500px dashed #58C06F;pointer-events:none"></div>
-<div style="position:absolute;right:0;bottom:{{ cTarget }}px;margin-bottom:5px;font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.05em;color:#1E7F37">TARGET 80%</div>
+<div style="position:absolute;right:0;bottom:{{ cTarget }}px;margin-bottom:5px;font-family:'Noto Sans',sans-serif;font-size:11px;;color:#1E7F37">TARGET 80%</div>
 </div>
 </div>
 <div style="display:flex;justify-content:space-around;margin:12px 0 0 46px">
-<sc-for list="{{ cq }}" as="q" hint-placeholder-count="4"><div style="width:96px;text-align:center;font-family:'Martian Mono',monospace;font-size:12.500px;color:#4A5E50">{{ q.name }}</div></sc-for>
+<sc-for list="{{ cq }}" as="q" hint-placeholder-count="4"><div style="width:96px;text-align:center;font-family:'Noto Sans',sans-serif;font-size:12.500px;color:#4A5E50">{{ q.name }}</div></sc-for>
 </div>
 </div>
 
@@ -428,14 +308,11 @@ const hw = 1.093, iw = hw / 1.93;
 const b = { oL: pc(2.210).toFixed(2), oR: pc(4.395).toFixed(2), oW: (pc(4.395) - pc(2.210)).toFixed(2),
 iL: pc(3.303 - iw).toFixed(2), iR: pc(3.303 + iw).toFixed(2), iW: (pc(3.303 + iw) - pc(3.303 - iw)).toFixed(2),
 fAt: pc(3.303).toFixed(2), tAt: pc(3.157).toFixed(2), org: (((3.303 - 2.210) / (4.395 - 2.210)) * 100).toFixed(1) };
-// validation chart (illustrative except 25-26 forecast and interval)
+// validation chart
 const VY0 = 2.2, VY1 = 4.5, VH = 280, vp = (v) => ((v - VY0) / (VY1 - VY0) * VH);
 const vy = [2.5, 3.0, 3.5, 4.0, 4.5].map((v) => ({ at: vp(v).toFixed(1), label: v.toFixed(1) }));
-const V = [
-{ label: '23–24', fc: 3.05, lo: 2.62, hi: 3.48, ac: 3.00, tr: 3.01 },
-{ label: '24–25', fc: 3.18, lo: 2.70, hi: 3.66, ac: 3.09, tr: 3.12 },
-{ label: '25–26', fc: 3.303, lo: 2.210, hi: 4.395, ac: 3.12, tr: 3.157 }
-];
+const O = window.DATA.operational;
+const V = O.state.map((s) => ({ label: s.season.slice(2, 4) + '–' + s.season.slice(7), fc: s.forecast, lo: s.lo90, hi: s.hi90, ac: s.actual, tr: s.trend }));
 const vs = V.map((s, i) => ({ label: s.label, lo: vp(s.lo).toFixed(1), span: (vp(s.hi) - vp(s.lo)).toFixed(1), hi: vp(s.hi).toFixed(1),
 fc: vp(s.fc).toFixed(1), ac: vp(s.ac).toFixed(1), tr: vp(s.tr).toFixed(1), fv: s.fc.toFixed(3), av: s.ac.toFixed(2),
 range: s.lo.toFixed(2) + ' – ' + s.hi.toFixed(2), del: 300 + i * 250, del2: 1100 + i * 250 }));
@@ -443,16 +320,16 @@ range: s.lo.toFixed(2) + ' – ' + s.hi.toFixed(2), del: 300 + i * 250, del2: 11
 const C0 = 2.9, C1 = 3.4, cp = (v) => ((v - C0) / (C1 - C0) * 100);
 const cs = { tw: cp(3.157).toFixed(2), gw: (cp(3.303) - cp(3.157)).toFixed(2), fw: cp(3.303).toFixed(2),
 ticks: [2.9, 3.05, 3.2, 3.35].map((v) => ({ at: cp(v).toFixed(1), label: v.toFixed(2) })) };
-// model comparison (approx. from chart)
+// model comparison
 const M0 = -0.06, M1 = 0.26, MH = 300, mp = (v) => ((v - M0) / (M1 - M0) * MH);
 const my = [-0.06, 0.02, 0.10, 0.18, 0.26].map((v) => ({ at: mp(v).toFixed(1), label: v.toFixed(2) }));
-const MD = [['Ridge', 0.12, -0.04], ['TabPFN', 0.105, 0.11], ['bottom_up', 0.12, -0.03], ['top_down', 0.15, 0.11], ['mint', 0.14, 0.055]];
+const MD = O.leaderboard.map((r) => [r.forecast, r.r2_district, r.r2_state]);
 const bar = (v, del) => { const y = v >= 0 ? mp(0) : mp(v), h = Math.abs(mp(v) - mp(0)); return { y: y.toFixed(1), h: h.toFixed(1), top: (v >= 0 ? mp(v) : mp(0)).toFixed(1), v: v.toFixed(2), org: v >= 0 ? '100%' : '0%', del }; };
 const mg = MD.map((m, i) => ({ name: m[0], dep: m[0] === 'top_down', bg: m[0] === 'top_down' ? 'rgba(242,193,78,.07)' : 'transparent', nc: m[0] === 'top_down' ? '#8A6100' : '#4A5E50',
 d: bar(m[1], 400 + i * 120), s: bar(m[2], 500 + i * 120) }));
 // calibration
 const cy = [0, 25, 50, 75, 100].map((v) => ({ at: (v / 100 * 240).toFixed(0), label: String(v) }));
-const CQ = [['q1 smallest', 80], ['q2', 80.5], ['q3', 78], ['q4 largest', 79.5]];
+const CQ = O.coverage.map((c) => [c.bin, c.covered_pct]);
 const cq = CQ.map((q, i) => { const rows = Math.round(q[1] / 100 * 20); return { name: q[0], v: q[1].toFixed(1), rows, h: rows * 12, del: 400 + i * 150 }; });
 return { field, ax, b, vy, vs, cs, my, mg, cq, cy, mZero: mp(0).toFixed(1), mCeil: mp(0.24).toFixed(1), cTarget: (80 / 100 * 240).toFixed(0), oF: odo('3.303', 300) };
 

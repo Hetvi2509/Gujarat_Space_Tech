@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<script src="/admin/data.js"></script>
+<title>Model accuracy, Samriddhi</title>
+<link rel="icon" type="image/svg+xml" href="/design/assets/favicon.svg">
+<script src="/design/assets/react.js"></script><script src="/design/assets/react-dom.js"></script><script src="/design/assets/dc-runtime.js"></script>
+<link rel="stylesheet" href="/design/assets/layout.css"><script src="/design/assets/layout.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button,a,select{font:inherit;color:inherit;text-decoration:none}
+a:focus-visible,select:focus-visible{outline:2px solid #F2C14E;outline-offset:3px}
+.od{display:inline-block;width:.64em;text-align:center;height:1em;line-height:1;overflow:hidden;vertical-align:top}
+.od i{display:block;font-style:normal;height:1em}
+.tab{display:flex;align-items:center;gap:8px;height:68px;padding:0 18px;font-family:'Noto Sans',sans-serif;font-size:12px;;text-transform:uppercase;color:#5F7366;border-bottom:2px solid transparent}
+.tab:hover{color:#14231A;border-color:#B7C8B3}
+.stalk .tip{opacity:0;transform:translateY(8px)}
+.stalk:hover .tip{opacity:1;transform:none}
+.stalk:hover .nm{color:#8A6100}
+.sc .sv{opacity:0}.sc:hover .sv,.sc .sv.on{opacity:1}
+@media (prefers-reduced-motion: reduce){*{}}
+</style>
+</helmet>
+<div class="shell" style="width:100%;min-height:2560px;background:#FFFFFF;color:#14231A;font-family:'Noto Sans',system-ui,sans-serif">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ear" sc-camel-view-box="0 0 30 54"><ellipse cx="15" cy="6" rx="3.400" ry="6"></ellipse><ellipse cx="9" cy="16" rx="3.600" ry="6.400" transform="rotate(-24 9 16)"></ellipse><ellipse cx="21" cy="16" rx="3.600" ry="6.400" transform="rotate(24 21 16)"></ellipse><ellipse cx="9" cy="27" rx="3.600" ry="6.400" transform="rotate(-24 9 27)"></ellipse><ellipse cx="21" cy="27" rx="3.600" ry="6.400" transform="rotate(24 21 27)"></ellipse><ellipse cx="9" cy="38" rx="3.600" ry="6.400" transform="rotate(-24 9 38)"></ellipse><ellipse cx="21" cy="38" rx="3.600" ry="6.400" transform="rotate(24 21 38)"></ellipse><rect x="14" y="40" width="2" height="14"></rect></symbol></defs></svg>
+
+<aside class="sb">
+<div class="sb-head">
+<a class="sb-logo" href="/design/forecast.html"><img class="full" src="/design/assets/logo.svg" alt="Samriddhi"><img class="mark" src="/design/assets/emblem.svg" alt="Samriddhi"></a>
+</div>
+<nav class="sb-body" aria-label="Views"><button class="sb-new" type="button" title="New analysis" aria-label="New analysis"><b aria-hidden="true">+</b><span>New analysis</span></button>
+<details open="open"><summary>Superadmin</summary><a class="sb-item" href="/admin" title="Model accuracy" aria-label="Model accuracy" aria-current="page"><svg sc-camel-view-box="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Model accuracy</span></a></details>
+<details open="open"><summary>Dashboard</summary><a class="sb-item" href="/design/forecast.html" title="Forecast map" aria-label="Forecast map"><svg sc-camel-view-box="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Forecast map</span></a><a class="sb-item" href="/design/operational.html" title="Operational forecast" aria-label="Operational forecast"><svg sc-camel-view-box="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-5 3 3 5-7"/></svg><span>Operational forecast</span></a><a class="sb-item" href="/design/diagnostics.html" title="Diagnostics" aria-label="Diagnostics"><svg sc-camel-view-box="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Diagnostics</span></a></details>
+<details open="open"><summary>Reference</summary><a class="sb-item" href="/design/resources.html" title="Government resources" aria-label="Government resources"><svg sc-camel-view-box="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-7 10 7z"/></svg><span>Government resources</span></a></details></nav>
+<button class="sb-out" type="button">Sign out</button>
+<button class="sb-toggle" type="button" aria-label="Collapse or expand sidebar"><span>&#171; Collapse</span></button>
+</aside>
+<div class="topbar">Gujarat <span aria-hidden="true">&#8250;</span> <b>Model accuracy</b></div>
+
+<section style="border-bottom:1px solid #E3E8DE;padding-bottom:28px">
+<div style="position:relative;max-width:none;margin:0 auto;box-sizing:border-box;padding:56px 40px 0">
+<div style="font-family:'Noto Sans Gujarati',sans-serif;font-size:17px;font-weight:600;color:#8A6100;">ગુજરાત · ઘઉંની ઉપજ</div>
+<h1 style="margin:8px 0 0;font-size:30px;line-height:1.3;font-weight:700">Samriddhi<span style="display:block;margin-top:2px;font-family:'Noto Sans',sans-serif;font-size:17px;font-weight:400;color:#5A6E5E">District forecasts</span></h1>
+<p style="margin:22px 0 0;font-size:17px;line-height:1.55;color:#4A5E50;max-width:560px">Mid-season forecasts issued 15 January, compared with the previous season. Observed yields to 2022–23; 2023–24 onward are model forecasts.</p>
+</div>
+</section>
+
+<section style="background:#F7F1E3;border-top:2px solid #D9CBAE;border-bottom:1px solid #E6DCC5">
+<div style="max-width:none;margin:0 auto;box-sizing:border-box;padding:40px 40px 30px">
+<div style="position:relative;height:2px;background:#D9CBAE">
+<div style="position:absolute;left:0;top:0;height:2px;width:41.700%;background:#F2C14E;transform-origin:left"></div>
+<div style="position:absolute;left:41.700%;top:0;width:0;border-top:2px dashed #B7A27A;height:0;right:0"></div>
+<div style="position:absolute;left:41.700%;top:-7px;width:16px;height:16px;margin-left:-8px;border-radius:8px;background:#F2C14E"></div>
+<div style="position:absolute;left:41.700%;bottom:18px;transform:translateX(-50%);white-space:nowrap;font-family:'Noto Sans',sans-serif;font-size:12px;;color:#8A6100">15 JAN · FORECAST ISSUED</div>
+</div>
+<div style="display:flex;margin-top:22px;font-family:'Noto Sans',sans-serif;font-size:11.500px;">
+<div style="flex:1;color:#7A6A4E">NOV<div style="margin-top:6px;font-family:'Noto Sans',sans-serif;font-size:15px;;color:#4A3F2C">Sowing</div></div>
+<div style="flex:1;color:#7A6A4E">DEC<div style="margin-top:6px;font-family:'Noto Sans',sans-serif;font-size:15px;;color:#4A3F2C">Tillering</div></div>
+<div style="flex:1;color:#8A6100">JAN<div style="margin-top:6px;font-family:'Noto Sans',sans-serif;font-size:15px;;font-weight:600;color:#5A4300">Jointing</div></div>
+<div style="flex:1;color:#7A6A4E">FEB<div style="margin-top:6px;font-family:'Noto Sans',sans-serif;font-size:15px;;color:#4A3F2C">Heading</div></div>
+<div style="flex:1;color:#7A6A4E">MAR<div style="margin-top:6px;font-family:'Noto Sans',sans-serif;font-size:15px;;color:#4A3F2C">Grain fill</div></div>
+<div style="flex:1;color:#7A6A4E">APR<div style="margin-top:6px;font-family:'Noto Sans',sans-serif;font-size:15px;;color:#4A3F2C">Harvest</div></div>
+</div>
+</div>
+</section>
+
+<main style="max-width:none;margin:0 auto;box-sizing:border-box;padding:64px 40px 96px">
+
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px">
+<div style="max-width:560px">
+<div style="font-family:'Noto Sans',sans-serif;font-size:12px;;color:#8A6100">MODEL ACCURACY</div>
+<h2 style="margin:12px 0 0;font-size:28px;line-height:1.05;font-weight:700;font-stretch:108%;">How well can we call the harvest from January?</h2>
+<p style="margin:16px 0 0;font-size:16.500px;line-height:1.6;color:#4A5E50">Leave-one-year-out validation: each season is forecast by a model that never saw it.</p>
+</div>
+<div style="display:flex;gap:40px;font-size:44px;font-weight:700;line-height:1;font-stretch:108%">
+<div><div style="display:inline-flex"><sc-for list="{{oF1}}" as="d" hint-placeholder-count="3"><sc-if value="{{d.dig}}" hint-placeholder-val="{{ true }}"><span class="od"><span style="display:block;transform:translateY({{d.y}}em)"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></sc-if><sc-if value="{{d.nd}}" hint-placeholder-val="{{ false }}"><span>{{d.ch}}</span></sc-if></sc-for></div><div style="margin-top:8px;font-family:'Noto Sans',sans-serif;font-size:11.500px;font-weight:400;;color:#5F7366">DISTRICT-SEASONS</div></div>
+<div><div style="display:inline-flex"><sc-for list="{{oF2}}" as="d" hint-placeholder-count="2"><sc-if value="{{d.dig}}" hint-placeholder-val="{{ true }}"><span class="od"><span style="display:block;transform:translateY({{d.y}}em)"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></sc-if><sc-if value="{{d.nd}}" hint-placeholder-val="{{ false }}"><span>{{d.ch}}</span></sc-if></sc-for></div><div style="margin-top:8px;font-family:'Noto Sans',sans-serif;font-size:11.500px;font-weight:400;;color:#5F7366">SEASONS</div></div>
+<div><div style="display:inline-flex"><sc-for list="{{oF3}}" as="d" hint-placeholder-count="2"><sc-if value="{{d.dig}}" hint-placeholder-val="{{ true }}"><span class="od"><span style="display:block;transform:translateY({{d.y}}em)"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></sc-if><sc-if value="{{d.nd}}" hint-placeholder-val="{{ false }}"><span>{{d.ch}}</span></sc-if></sc-for></div><div style="margin-top:8px;font-family:'Noto Sans',sans-serif;font-size:11.500px;font-weight:400;;color:#5F7366">DISTRICTS</div></div>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:48px">
+<div style="flex:1.400 1 300px;box-sizing:border-box;padding:24px 26px 26px;background:#F8FAF5;border:1px solid #DDE5D8;border-radius:6px">
+<div style="font-family:'Noto Sans',sans-serif;font-size:11.500px;;color:#5F7366">BEST MODEL</div>
+<div style="display:flex;align-items:flex-end;gap:18px;margin-top:18px">
+<div><div style="font-size:44px;line-height:1;font-weight:700;font-stretch:108%;">Ridge+Transfer</div><div style="margin-top:12px;font-size:15.500px;color:#4A5E50"><span style="font-family:'Noto Sans',sans-serif;color:#8A6100">12.16%</span> rRMSE · first of 9 models</div></div>
+</div>
+</div>
+<div style="flex:1 1 260px;box-sizing:border-box;padding:24px 26px 26px;background:#F8FAF5;border:1px solid #DDE5D8;border-radius:6px">
+<div style="font-family:'Noto Sans',sans-serif;font-size:11.500px;;color:#5F7366">RIDGE+TRANSFER VS TREND</div>
+<div style="margin-top:14px;display:flex;align-items:flex-start;font-size:84px;line-height:1;font-weight:700;font-stretch:108%;;color:#8A6100"><sc-for list="{{oK2}}" as="d" hint-placeholder-count="3"><sc-if value="{{d.dig}}" hint-placeholder-val="{{ true }}"><span class="od"><span style="display:block;transform:translateY({{d.y}}em)"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></sc-if><sc-if value="{{d.nd}}" hint-placeholder-val="{{ false }}"><span>{{d.ch}}</span></sc-if></sc-for><span style="font-size:40px;margin-top:8px">%</span></div>
+<div style="margin-top:12px;font-size:15.500px;color:#4A5E50">less error than trend-only</div>
+</div>
+<div style="flex:1 1 260px;box-sizing:border-box;padding:24px 26px 26px;background:#F8FAF5;border:1px solid #DDE5D8;border-radius:6px;display:flex;gap:22px">
+<div style="flex:1;min-width:0">
+<div style="font-family:'Noto Sans',sans-serif;font-size:11.500px;;color:#5F7366">ANOMALY R²</div>
+<div style="margin-top:14px;display:flex;font-size:60px;line-height:1;font-weight:700;font-stretch:108%;;color:#1F78A8"><sc-for list="{{oK3}}" as="d" hint-placeholder-count="5"><sc-if value="{{d.dig}}" hint-placeholder-val="{{ true }}"><span class="od"><span style="display:block;transform:translateY({{d.y}}em)"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></sc-if><sc-if value="{{d.nd}}" hint-placeholder-val="{{ false }}"><span>{{d.ch}}</span></sc-if></sc-for></div>
+<div style="margin-top:12px;font-size:15.500px;line-height:1.45;color:#4A5E50">share of year-to-year variation explained</div>
+</div>
+<div role="img" aria-label="A rain gauge filled to 16 percent" style="position:relative;flex:0 0 30px;height:116px;border:2px solid #B7C8B3;border-radius:6px 6px 15px 15px;overflow:hidden;box-sizing:border-box;align-self:center">
+<div style="position:absolute;left:0;right:0;bottom:0;height:16.200%;background:#5BC0EB;transform-origin:bottom"></div>
+</div>
+</div>
+</div>
+
+<div style="margin-top:72px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px">
+<div style="max-width:560px">
+<div style="font-family:'Noto Sans',sans-serif;font-size:12px;;color:#8A6100">MODEL COMPARISON</div>
+<h2 style="margin:10px 0 0;font-size:24px;line-height:1.3;font-weight:700;font-stretch:108%;">Taller bar, better forecast</h2>
+<p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#4A5E50">Each bar is a model, ranked best to worst by relative RMSE. Bars that clear the gold line beat a straight-line trend; the two below it did worse.</p>
+</div>
+<label style="display:flex;align-items:center;gap:10px;font-family:'Noto Sans',sans-serif;font-size:11.500px;;color:#5F7366">METRIC
+<sc-raw-select style="height:40px;padding:0 12px;border:1px solid #C9D6C4;border-radius:6px;background:#F8FAF5;color:#14231A;font-family:'Noto Sans',sans-serif;font-size:14.500px;"><option>Relative RMSE (%)</option></sc-raw-select></label>
+</div>
+
+<div style="margin-top:28px;background:#F8FAF5;border:1px solid #DDE5D8;border-radius:6px;overflow:hidden">
+<div style="position:relative;padding:0 32px">
+<div style="position:absolute;left:0;right:0;bottom:{{trendAt}}px;border-top:1.500px dashed #F2C14E"></div>
+<div style="position:absolute;right:32px;bottom:{{trendLab}}px;font-family:'Noto Sans',sans-serif;font-size:11px;;color:#8A6100">TREND 13.29</div>
+<div style="display:flex;height:350px;align-items:flex-end">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="9">
+<div class="stalk" style="position:relative;flex:1;height:350px;display:flex;align-items:flex-end;justify-content:center">
+<div class="tip" style="position:absolute;left:50%;bottom:{{r.tipAt}}px;margin-left:-70px;width:140px;box-sizing:border-box;padding:10px 12px;border-radius:6px;background:#14231A;color:#FFFFFF;text-align:center;pointer-events:none;z-index:3"><div style="font-size:14px;font-weight:700">{{r.name}}</div><div style="margin-top:3px;font-family:'Noto Sans',sans-serif;font-size:12px">{{r.val}}% · {{r.delta}}</div></div>
+<div style="width:34px;height:{{r.stem}}px;background:{{r.stemC}};border-radius:2px 2px 0 0"></div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="background:#F7F1E3;border-top:2px solid #D9CBAE;padding:0 32px">
+<div style="display:flex">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="9"><div class="stalk" style="flex:1;padding:14px 4px 18px;text-align:center"><div class="nm" style="font-size:14.500px;font-weight:600">{{r.name}}</div><div style="margin-top:4px;font-family:'Noto Sans',sans-serif;font-size:13px;color:#8A6100">{{r.val}}</div></div></sc-for>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:16px;font-size:14px;color:#4A5E50">
+<span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:5px;background:#F2B705"></span>Best model</span>
+<span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:5px;background:#46A35E"></span>Learners</span>
+<span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:5px;background:#9A7B4F"></span>Baselines</span>
+<span style="font-family:'Noto Sans',sans-serif;font-size:11.500px;;color:#5F7366">VALUES ARE RELATIVE RMSE (%), LOWER IS BETTER</span>
+</div>
+
+<div style="margin-top:72px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px">
+<div style="max-width:560px">
+<div style="font-family:'Noto Sans',sans-serif;font-size:12px;;color:#8A6100">EVERY SEASON, LEFT OUT ONCE</div>
+<h2 style="margin:10px 0 0;font-size:24px;line-height:1.3;font-weight:700;font-stretch:108%;">Error by held-out season</h2>
+<p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#4A5E50">RMSE in t/ha when that season was the one left out. Each pixel column fills to that season's error; the dashed line is the overall 0.35 t/ha.</p>
+</div>
+
+</div>
+
+<div style="margin-top:28px;box-sizing:border-box;padding:28px 32px 20px;background:#F8FAF5;border:1px solid #DDE5D8;border-radius:6px">
+<div style="display:flex;gap:12px">
+<div style="position:relative;flex:0 0 26px;height:240px">
+<sc-for list="{{yticks}}" as="y" hint-placeholder-count="5"><span style="position:absolute;right:0;bottom:{{y.at}}px;margin-bottom:-8px;font-family:'Noto Sans',sans-serif;font-size:11px;line-height:16px;color:#5F7366">{{y.label}}</span></sc-for>
+</div>
+<div style="flex:1;min-width:0">
+<div style="position:relative;height:240px">
+<div style="position:absolute;left:0;right:0;bottom:0;top:0;display:flex;align-items:flex-end;gap:6px">
+<sc-for list="{{seasons}}" as="s" hint-placeholder-count="18">
+<div class="sc" style="position:relative;flex:1;height:100%">
+<div style="position:absolute;left:0;right:0;bottom:0;top:0;background-image:radial-gradient(circle,#E6ECE1 3.400px,transparent 3.800px);background-size:14px 12px;background-position:left bottom"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:{{s.h}}px;background-image:{{s.bg}};background-size:14px 12px;background-position:left bottom"></div>
+<div class="sv {{s.cls}}" style="position:absolute;left:-8px;right:-8px;bottom:{{s.h}}px;margin-bottom:6px;text-align:center;font-family:'Noto Sans',sans-serif;font-size:11.500px;font-weight:600;color:#14231A">{{s.val}}</div>
+</div>
+</sc-for>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:{{overallAt}}px;border-top:1.500px dashed #F2C14E;pointer-events:none"></div>
+</div>
+<div style="display:flex;gap:6px;margin-top:10px">
+<sc-for list="{{seasons}}" as="s" hint-placeholder-count="18"><span style="flex:1;min-width:0;text-align:center;font-family:'Noto Sans',sans-serif;font-size:10.500px;color:#5F7366">{{s.label}}</span></sc-for>
+</div>
+</div>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:28px 48px;margin-top:72px;padding-top:36px;border-top:1px solid #E3E8DE">
+<div style="flex:1 1 240px"><div style="font-family:'Noto Sans',sans-serif;font-size:11.500px;;color:#8A6100">RRMSE</div><p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#4A5E50">Root-mean-square error divided by average yield, so districts with high and low yields sit on one scale.</p></div>
+<div style="flex:1 1 240px"><div style="font-family:'Noto Sans',sans-serif;font-size:11.500px;;color:#8A6100">LEAVE-ONE-YEAR-OUT</div><p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#4A5E50">Each season is held back in turn and forecast by a model trained on the others, the way it would meet a season it has never seen.</p></div>
+<div style="flex:1 1 240px"><div style="font-family:'Noto Sans',sans-serif;font-size:11.500px;;color:#8A6100">BASELINES</div><p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#4A5E50">Trend, persistence and climatology are the simple rules a model has to beat before it earns a place in the forecast.</p></div>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:2560}}">
+class Component extends DCLogic {
+componentDidMount() {
+this.setState({ go: false });
+this._t = setTimeout(() => this.setState({ go: true }), 80);
+}
+componentWillUnmount() { clearTimeout(this._t); }
+renderVals() {
+const st = this.state || {};
+const go = st.go !== false;
+const odo = (str, base) => str.split('').map((ch, i) => {
+const dig = ch >= '0' && ch <= '9';
+return { dig, nd: !dig, ch, y: dig && go ? -Number(ch) : 0, del: base + i * 110 };
+});
+let seed = 11;
+const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+const layers = [
+{ n: 72, lo: 55, hi: 105, ear: '#56762F', stem: '#2B4422', sc: 0.62, sw: 1.4, d: [5.5, 8.5] },
+{ n: 60, lo: 75, hi: 135, ear: '#C99B2B', stem: '#6B6326', sc: 0.9, sw: 1.8, d: [4.5, 7] },
+{ n: 40, lo: 95, hi: 165, ear: '#F2C14E', stem: '#9A8530', sc: 1.2, sw: 2.4, d: [3.8, 5.8] }
+];
+const field = [];
+layers.forEach((L) => {
+for (let i = 0; i < L.n; i++) {
+const h = L.lo + rnd() * (L.hi - L.lo), ew = 30 * L.sc, eh = 54 * L.sc;
+field.push({ x: ((i + rnd() * 0.8) * 1440 / L.n - 8).toFixed(1), top: -h.toFixed(1), stem: L.stem, sw: L.sw, ear: L.ear,
+ex: (-ew / 2).toFixed(1), ey: (-h - eh + 8).toFixed(1), ew: ew.toFixed(1), eh: eh.toFixed(1),
+dur: (L.d[0] + rnd() * (L.d[1] - L.d[0])).toFixed(2), del: (-rnd() * 6).toFixed(2) });
+}
+});
+const T = 140, S = 80;
+const models = [['Ridge+Transfer', 12.16, 'a'], ['Ridge', 12.24, 'b'], ['Ensemble', 12.26, 'b'], ['TabPFN', 12.44, 'b'], ['LightGBM', 12.73, 'b'], ['Mixed-effects', 12.98, 'b'], ['Trend', 13.29, 'c'], ['Persistence', 14.248, 'c'], ['Climatology', 14.248, 'c']];
+const ec = { a: '#F2B705', b: '#46A35E', c: '#9A7B4F' }, sc = { a: '#B38F2C', b: '#2F7A44', c: '#6E5636' };
+const rows = models.map((m, i) => {
+const d = 13.29 - m[1], stem = T + d * S;
+const dd = Math.round((m[1] - 13.29) * 100) / 100;
+return { name: m[0], val: m[1].toFixed(2), ear: ec[m[2]], stemC: sc[m[2]], stem: stem.toFixed(1),
+rot: d < -0.05 ? 'rotate(38deg)' : 'rotate(0deg)', tipAt: (stem + 14).toFixed(0),
+delta: dd === 0 ? 'the trend' : (dd < 0 ? '−' : '+') + Math.abs(dd).toFixed(2) + ' vs trend',
+dur: (3.2 + (i % 4) * 0.55).toFixed(2), del: (-i * 0.9).toFixed(2), grow: 500 + i * 120 };
+});
+const labels = ['05–06','06–07','07–08','08–09','09–10','10–11','11–12','12–13','13–14','14–15','15–16','16–17','17–18','18–19','19–20','20–21','21–22','22–23'];
+const M = window.DATA.metrics;
+const sv = M.per_season.map((p) => p['Ridge+Transfer']);
+const ramp = (v) => v >= 0.45 ? '#E0642A' : (v >= 0.35 ? '#F2C14E' : (v >= 0.3 ? '#A6CF4F' : '#3E9B54'));
+const seasons = sv.map((v, i) => {
+const steps = Math.max(1, Math.round(v / 0.6 * 240 / 12));
+return { label: labels[i], val: v.toFixed(2), h: steps * 12, steps, cls: v >= 0.45 ? 'on' : '',
+bg: 'radial-gradient(circle,' + ramp(v) + ' 3.4px,transparent 3.8px)', delay: 900 + i * 60 };
+});
+return {
+field, rows, seasons,
+oF1: odo('471', 300), oF2: odo('18', 450), oF3: odo('31', 600), oK2: odo('8.4', 700), oK3: odo('0.162', 800),
+trendAt: T, trendLab: T + 4,
+yticks: [0, 0.15, 0.3, 0.45, 0.6].map((v) => ({ at: v / 0.6 * 240, label: v.toFixed(2) })),
+overallAt: (M.models['Ridge+Transfer'].rmse / 0.6 * 240).toFixed(1)
+};
+}
+}
+</script>
+
+
+</body></html>

@@ -5,6 +5,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
-    proxy: { '/api': 'http://localhost:4000' },
+    // pages go through the server too, so the dev server cannot be used to skip the login
+    proxy: Object.fromEntries(['/api', '/admin', '/login', '/design', '^/$'].map((p) => [p, 'http://localhost:4000'])),
   },
 });
